@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'itemized',
-  tagline: 'Self-hosted household inventory management on a mission to reduce food waste, with expiration tracking, barcode scanning, universal label printing, and a visual label designer.',
+  tagline: 'Self-hosted household inventory management on a mission to reduce food waste, with expiration tracking, synced Shopping Mode, barcode scanning, universal label printing, and a visual label designer.',
   url: 'https://itemizedapp.com',
   demo: 'https://demo.itemizedapp.com',
   appRepo: 'https://github.com/itemizedapp/itemized',

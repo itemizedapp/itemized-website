@@ -90,6 +90,43 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
+    id: 'shopping-mode',
+    kicker: 'Shopping Mode',
+    title: 'Synced Shopping Mode and store layouts',
+    lede: 'Combine your shopping list, barcode purchasing, deferred batch label printing, and storage put-away into one real-time household trip workflow.',
+    icon: 'store',
+    items: [
+      {
+        title: 'Shared store layouts and synced household trips',
+        summary: 'Create shared Store Layouts ordered by aisle category, exclude categories you buy elsewhere (parent exclusions automatically hide subcategories), and surface new categories under Unordered so nothing is hidden. Selecting a store starts a trip or joins an active household trip automatically with real-time sync across devices and no session codes.',
+      },
+      {
+        title: 'Staged cart scanning and trip controls',
+        summary: 'Track progress against minimum stock (such as 1 / 3 in cart), scan barcodes or tap any row to stage purchases without committing inventory or printing yet, and create new catalog products on the spot for unknown barcodes. Dismiss items for the current trip (and restore them under Dismissed for this trip), toggle Going to freezer upfront so freeze due dates compute before labels print, edit staged entries in the Cart tab, or Cancel Trip cleanly.',
+      },
+      {
+        title: 'Checkout, batch printing, and Transfer Mode',
+        summary: 'Tap Finish Shopping & Print (or Finish Shopping when no printer is enabled) to commit staged items to inventory, clear manual shopping-list flags, print labels in one batch or consolidated PDF, and enter Transfer Mode. Check items and use Scan Location, the location picker, or Confirm Default until everything is placed, or tap Done anytime.',
+      },
+    ],
+    screenshots: [
+      {
+        src: '/docs/assets/shopping-mode.png',
+        alt: 'itemized Shopping Mode showing a store-layout-ordered shopping list with cart progress and staged scanning controls',
+        caption: 'Shopping Mode organized by shared store layout with real-time cart progress and per-trip dismiss controls.',
+        width: 2560,
+        height: 1600,
+      },
+      {
+        src: '/docs/assets/shopping-mode-transfer.png',
+        alt: 'itemized Shopping Mode Transfer Mode listing purchased items to put away with target location controls',
+        caption: 'Transfer Mode for putting groceries away via Scan Location, location picker, or Confirm Default.',
+        width: 2560,
+        height: 1600,
+      },
+    ],
+  },
+  {
     id: 'barcode-and-qr-scanning',
     kicker: 'Scanning',
     title: 'Mobile and USB barcode / QR scanning',

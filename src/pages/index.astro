@@ -8,7 +8,7 @@ const workflowSteps = [
   {
     step: 1,
     title: 'Scan purchases',
-    body: 'Scan retail barcodes with your phone camera (PWA) or a USB/Bluetooth scanner as you unpack groceries.',
+    body: 'Scan retail barcodes in Shopping Mode at the store or as you unpack groceries, using your phone camera (PWA) or a USB/Bluetooth scanner.',
   },
   {
     step: 2,
@@ -23,12 +23,12 @@ const workflowSteps = [
   {
     step: 4,
     title: 'Print a custom label or use the UPC',
-    body: 'Print custom QR labels to a thermal, AirPrint/CUPS, or local browser PDF printer with the visual label designer, or track items directly using their existing UPC barcode.',
+    body: 'Print custom QR labels in a single batch at checkout or per item to a thermal, AirPrint/CUPS, or local browser PDF printer with the visual label designer, or track items directly using their existing UPC barcode.',
   },
   {
     step: 5,
     title: 'Track location & expiration',
-    body: 'Record where each item is stored and when it is set to expire, backed by daily push digests and one-tap updates so food gets used before it goes to waste.',
+    body: 'Put groceries away via Transfer Mode and track where each item is stored and when it is set to expire, backed by daily push digests and one-tap updates so food gets used before it goes to waste.',
   },
 ];
 
@@ -49,10 +49,10 @@ const dailyWorkflows = [
   },
   {
     icon: 'shopping-cart',
-    title: 'Automatic shopping list',
-    body: 'Set minimum stock levels on products so low-stock items appear on your shopping list automatically, add one-off items in a tap, and clear them automatically as you restock.',
-    href: `${NAV.features}#shopping-list`,
-    linkLabel: 'See shopping list',
+    title: 'Automatic shopping list & Shopping Mode',
+    body: 'Low-stock items populate your shopping list automatically from minimum stock levels. Start a synced Shopping Mode trip with shared store layouts, stage purchases in your cart as you scan, batch-print labels at checkout, and put groceries away in Transfer Mode.',
+    href: `${NAV.features}#shopping-mode`,
+    linkLabel: 'See Shopping Mode',
   },
 ];
 
@@ -137,7 +137,7 @@ const nextSteps = [
 <Base
   title="itemized | Self-hosted household inventory to reduce food waste"
   bareTitle
-  description="Self-hosted household inventory management on a mission to reduce food waste, with expiration tracking, OpenFoodFacts + LLM barcode scanning, universal label printing with a visual label designer, and Web Push daily digests in a single Go binary."
+  description="Self-hosted household inventory management on a mission to reduce food waste, with expiration tracking, synced Shopping Mode with store layouts, OpenFoodFacts + LLM barcode scanning, universal label printing with a visual label designer, and Web Push daily digests in a single Go binary."
 >
   <JsonLd
     slot="head"
@@ -180,7 +180,7 @@ const nextSteps = [
         <p class="kicker">Self-hosted household inventory</p>
         <h1 id="hero-title">Know what is in your pantry, fridge, and freezer, and reduce food waste.</h1>
         <p class="lp-lede">
-          Itemized is a self-hosted home inventory system on a mission to reduce household food waste. Scan purchases, track storage locations and expiration dates, keep an automatic shopping list, receive daily push digests, and design custom labels for thermal or browser PDF printers, all in a single Go binary.
+          Itemized is a self-hosted home inventory system on a mission to reduce household food waste. Scan purchases, track storage locations and expiration dates, shop together with an automatic shopping list and synced Shopping Mode, receive daily push digests, and design custom labels for thermal or browser PDF printers, all in a single Go binary.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary btn-large" href={SITE.demo}>
