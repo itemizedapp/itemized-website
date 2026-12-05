@@ -4,7 +4,7 @@ import { NAV, SITE } from '../lib/site';
 ---
 <Base
   title="Privacy"
-  description="Zero cookies and zero third-party tracking on itemizedapp.com, plus a clear summary of data flows in a self-hosted itemized instance."
+  description="Zero cookies and zero third-party tracking on itemizedapp.com, plus a clear summary of data flows in a self-hosted itemized instance, including local price history and optional AI receipt matching."
 >
   <header class="page-head">
     <div class="wrap">
@@ -27,12 +27,13 @@ import { NAV, SITE } from '../lib/site';
 
       <h2>Your self-hosted itemized instance</h2>
       <p>
-        When you run itemized on your own hardware, all products, locations, stock levels, expiration dates, and shopping lists are stored locally in your SQLite database file (<code>/data/itemized.db</code>). Itemized has no built-in telemetry or phone-home reporting.
+        When you run itemized on your own hardware, all products, locations, stock levels, expiration dates, shopping lists, purchase prices, and Price History are stored locally in your SQLite database file (<code>/data/itemized.db</code>). Itemized has no built-in telemetry or phone-home reporting.
       </p>
       <p>Outbound network requests occur only when you configure or trigger optional features:</p>
       <ul>
         <li><strong>OpenFoodFacts barcode lookup:</strong> Triggered when you scan an unknown retail barcode to look up product metadata.</li>
-        <li><strong>Optional AI/LLM normalization:</strong> Sent only to the provider you explicitly configure via <code>LLM_PROVIDER</code> (including a local Ollama endpoint on your own LAN).</li>
+        <li><strong>Optional AI classification:</strong> Product names and categories are sent only to the provider you explicitly configure via <code>LLM_PROVIDER</code> (including a local Ollama endpoint on your own LAN).</li>
+        <li><strong>Optional receipt matching:</strong> When you configure a vision model and choose Match Receipt, 1 to 4 receipt photos are sent only to that provider. The images are processed in memory to match store and price lines and are never written to the SQLite database or filesystem.</li>
         <li><strong>Optional OIDC SSO:</strong> Communicates with the identity provider you configure via <code>OIDC_ISSUER</code>.</li>
         <li><strong>Optional Web Push notifications:</strong> Sends encrypted daily digest payloads directly to the browser push endpoint of devices you enroll in <strong>Settings -&gt; Notifications</strong> using standard VAPID keys, with no third-party push service account required.</li>
         <li><strong>Direct LAN printing:</strong> Sends print jobs only to the local network thermal or CUPS/AirPrint printer address you configure (Browser Print / PDF stays entirely local in your browser).</li>
@@ -40,7 +41,7 @@ import { NAV, SITE } from '../lib/site';
 
       <h2>The public live demo</h2>
       <p>
-        The public demo at <a href={SITE.demo}>demo.itemizedapp.com</a> runs with <code>DEMO_MODE=true</code>, requires no sign-in, sandboxes outbound printer/OIDC/LLM calls, and resets its sample database automatically every hour. Do not enter personal or private information into the shared demo.
+        The public demo at <a href={SITE.demo}>demo.itemizedapp.com</a> runs with <code>DEMO_MODE=true</code>, requires no sign-in, sandboxes outbound printer/OIDC/LLM calls, disables receipt matching, and resets its sample database automatically every hour. Do not enter personal or private information into the shared demo.
       </p>
       <p>
         For deployment and configuration details, see <a href={NAV.selfHost}>Self-Host Quick Start</a> and <a href={NAV.configuration}>Configuration</a>.

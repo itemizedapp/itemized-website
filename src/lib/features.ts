@@ -91,36 +91,66 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
   },
   {
     id: 'shopping-mode',
-    kicker: 'Shopping Mode',
-    title: 'Synced Shopping Mode and store layouts',
-    lede: 'Combine your shopping list, barcode purchasing, deferred batch label printing, and storage put-away into one real-time household trip workflow.',
+    kicker: 'Shopping',
+    title: 'A synced Shopping workspace, organized by Stores',
+    lede: 'Combine your shopping list, barcode purchasing, store and price capture, deferred batch label printing, and put-away into one real-time household workflow across List, In Cart, and Put Away.',
     icon: 'store',
     items: [
       {
-        title: 'Shared store layouts and synced household trips',
-        summary: 'Create shared Store Layouts ordered by aisle category, exclude categories you buy elsewhere (parent exclusions automatically hide subcategories), and surface new categories under Unordered so nothing is hidden. Selecting a store starts a trip or joins an active household trip automatically with real-time sync across devices and no session codes.',
+        title: 'Shared Stores and real-time household sync',
+        summary: 'Create shared Stores ordered by aisle category, exclude categories you buy elsewhere (parent exclusions automatically hide subcategories), and surface new categories under Unordered so nothing is hidden. Every household device shares the same live List, In Cart, and Put Away state, with no session codes.',
       },
       {
-        title: 'Staged cart scanning and trip controls',
-        summary: 'Track progress against minimum stock (such as 1 / 3 in cart), scan barcodes or tap any row to stage purchases without committing inventory or printing yet, and create new catalog products on the spot for unknown barcodes. Dismiss items for the current trip (and restore them under Dismissed for this trip), toggle Going to freezer upfront so freeze due dates compute before labels print, edit staged entries in the Cart tab, or Cancel Trip cleanly.',
+        title: 'Staged In Cart scanning and review',
+        summary: 'Track progress against minimum stock (such as 1 / 3 in cart), scan barcodes or tap any row to stage purchases without committing inventory or printing yet, and create new catalog products on the spot for unknown barcodes. Hide items for the current trip, restore them under Hidden for now, toggle Going to freezer upfront so freeze due dates compute before labels print, review Needs Details, and edit staged entries in the In Cart tab.',
       },
       {
-        title: 'Checkout, batch printing, and Transfer Mode',
-        summary: 'Tap Finish Shopping & Print (or Finish Shopping when no printer is enabled) to commit staged items to inventory, clear manual shopping-list flags, print labels in one batch or consolidated PDF, and enter Transfer Mode. Check items and use Scan Location, the location picker, or Confirm Default until everything is placed, or tap Done anytime.',
+        title: 'Finish & Print and Put Away',
+        summary: 'Tap Finish & Print (or Finish Shopping when no printer is enabled) to commit staged items to inventory, clear manual shopping-list flags, print labels in one batch or consolidated PDF, and move to the Put Away tab. Check items and use Scan Location, the location picker, or Confirm Default until everything is placed, or tap Done anytime.',
       },
     ],
     screenshots: [
       {
         src: '/docs/assets/shopping-mode.png',
-        alt: 'itemized Shopping Mode showing a store-layout-ordered shopping list with cart progress and staged scanning controls',
-        caption: 'Shopping Mode organized by shared store layout with real-time cart progress and per-trip dismiss controls.',
+        alt: 'itemized Shopping workspace showing the In Cart tab with Needs Details review and ready items ordered by Store',
+        caption: 'Shopping workspace with In Cart staging, Needs Details review, and Store-ordered items.',
         width: 2560,
         height: 1600,
       },
       {
         src: '/docs/assets/shopping-mode-transfer.png',
-        alt: 'itemized Shopping Mode Transfer Mode listing purchased items to put away with target location controls',
-        caption: 'Transfer Mode for putting groceries away via Scan Location, location picker, or Confirm Default.',
+        alt: 'itemized Put Away tab listing purchased items with Set Location and Done controls',
+        caption: 'Put Away tab for placing groceries via Scan Location, location picker, or Confirm Default.',
+        width: 2560,
+        height: 1600,
+      },
+    ],
+  },
+  {
+    id: 'prices-and-receipts',
+    kicker: 'Prices & Receipts',
+    title: 'Store and price tracking that outlives the groceries',
+    lede: 'See what you paid last time, compare package sizes honestly, and optionally match a receipt photo to fill store and unit prices across your cart.',
+    icon: 'receipt',
+    items: [
+      {
+        title: 'Record store and unit price as you shop',
+        summary: 'Add a store and unit price while staging an item from Add to Cart or Scan, or edit an existing item inline in Items in Stock. Price fields evaluate math like 9.99 / 3, and the Each | Total toggle divides a printed total by quantity.',
+      },
+      {
+        title: 'Price History and normalized unit pricing',
+        summary: 'Every product tracks Last Price and Lowest Price across all recorded purchases, including consumed items, so using stock never erases its history. When a Measurement is set, itemized also shows normalized unit prices such as cost per oz, 100 g, fl oz, or 100 ml, formatted in your household Currency.',
+      },
+      {
+        title: 'Match Receipt (Beta)',
+        summary: 'When a vision model is configured, attach 1 to 4 receipt photos from In Cart to match the store and unit prices onto staged items. Review or reassign unmatched receipt lines, adjust Each | Total prices, and apply every edit in one step. Receipt matching is optional and independent of product-name classification.',
+      },
+    ],
+    screenshots: [
+      {
+        src: '/docs/assets/price-history.png',
+        alt: 'itemized product page showing Price History with Last Price, Lowest Price, normalized unit price, and grouped purchase entries',
+        caption: 'Per-product Price History with Last Price, Lowest Price, and normalized unit pricing.',
         width: 2560,
         height: 1600,
       },
@@ -130,11 +160,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     id: 'barcode-and-qr-scanning',
     kicker: 'Scanning',
     title: 'Mobile and USB barcode / QR scanning',
-    lede: 'One unified Scan / Action workflow built for your phone camera, native QR quick actions, and USB or Bluetooth scanners in the kitchen.',
+    lede: 'One unified Scan workflow built for your phone camera, native QR quick actions, and USB or Bluetooth scanners in the kitchen.',
     icon: 'scan-barcode',
     items: [
       {
-        title: 'Unified Scan / Action workflow',
+        title: 'Unified Scan workflow',
         summary: 'Scan retail UPC/EAN barcodes or printed itemized labels to Purchase, Consume, Open, Transfer, or run a Location Inventory Audit. Purchase and variant scans automatically ignore distracting manufacturer QR codes printed next to UPC barcodes.',
       },
       {
@@ -149,8 +179,8 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     screenshots: [
       {
         src: '/docs/assets/scanner.png',
-        alt: 'itemized Scan and Action workflow for camera and USB/Bluetooth barcode scanning with Purchase, Consume, Open, Transfer, and Audit modes',
-        caption: 'Unified Scan / Action workflow supporting phone cameras and USB/Bluetooth barcode scanners.',
+        alt: 'itemized Scan workflow for camera and USB/Bluetooth barcode scanning with Purchase, Consume, Open, Transfer, and Audit modes',
+        caption: 'Unified Scan workflow supporting phone cameras and USB/Bluetooth barcode scanners.',
         width: 2560,
         height: 1600,
       },
@@ -299,7 +329,7 @@ export const KEYBOARD_SHORTCUTS: readonly { keys: string[]; action: string }[] =
   { keys: ['g', 'i'], action: 'Go to Inventory' },
   { keys: ['g', 's'], action: 'Go to Shopping List' },
   { keys: ['g', 'd'], action: 'Go to Due / Expiring' },
-  { keys: ['g', 'o'], action: 'Go to Scan / Action' },
+  { keys: ['g', 'o'], action: 'Go to Scan' },
   { keys: ['g', 'a'], action: 'Go to Audit' },
   { keys: ['n'], action: 'Create new item or product' },
   { keys: ['?'], action: 'Show keyboard shortcuts' },

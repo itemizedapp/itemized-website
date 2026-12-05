@@ -6,7 +6,7 @@ import { NAV, SITE } from '../lib/site';
 ---
 <Base
   title="Features"
-  description="Every shipped feature in itemized: nested locations, expiration rules, automatic shopping list, synced Shopping Mode with store layouts and Transfer Mode, barcode and QR scanning, universal label printing with a visual label designer, Web Push digests, Home Assistant API, FTS5 search, and OIDC SSO."
+  description="Every shipped feature in itemized: nested locations, expiration rules, automatic shopping list, the synced Shopping workspace with Stores, store and price tracking with Price History and unit pricing, optional AI receipt matching, barcode and QR scanning, universal label printing with a visual label designer, Web Push digests, Home Assistant API and blueprints, FTS5 search, and OIDC SSO."
 >
   <header class="page-head">
     <div class="wrap">
@@ -48,7 +48,16 @@ import { NAV, SITE } from '../lib/site';
         {group.id === 'shopping-mode' && (
           <div class="cta-row" style="margin-top: 1.5rem;">
             <a class="btn btn-secondary" href={`${NAV.docs}use/shopping-mode.html`}>
-              <span>Read the Shopping Mode guide</span>
+              <span>Read the Shopping workspace guide</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+        )}
+
+        {group.id === 'prices-and-receipts' && (
+          <div class="cta-row" style="margin-top: 1.5rem;">
+            <a class="btn btn-secondary" href={`${NAV.docs}use/inventory-and-expiration.html#price-history-and-unit-pricing`}>
+              <span>Read the price tracking guide</span>
               <Icon name="arrow-right" size={15} />
             </a>
           </div>

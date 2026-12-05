@@ -7,7 +7,7 @@ Defines the Self-Host Quick Start (`/self-host/`), Configuration & Printing (`/c
 ## Requirements
 
 ### Requirement: Self-Host Quick Start page
-The Self-Host page (`/self-host/`) SHALL provide copy-ready deployment instructions for Docker Compose, Docker Run, and Unraid Community Apps, along with HTTPS reverse proxy guidance.
+The Self-Host page (`/self-host/`) SHALL provide copy-ready deployment instructions for Docker Compose, Docker Run, and Unraid Community Apps, along with HTTPS reverse proxy and subpath or Home Assistant Ingress guidance.
 
 #### Scenario: Deploying with Docker Compose or Docker Run
 - **WHEN** a self-hoster visits `/self-host/`
@@ -21,12 +21,20 @@ The Self-Host page (`/self-host/`) SHALL provide copy-ready deployment instructi
 - **WHEN** a user reviews the HTTPS section on `/self-host/`
 - **THEN** the page clearly explains that mobile browsers require HTTPS for live camera barcode scanning and Web Push notifications, lists common reverse proxies (Nginx Proxy Manager, Caddy, Traefik, SWAG, Tailscale Serve), and highlights setting `TRUST_PROXY=true` and `BASE_URL=https://...`
 
+#### Scenario: Subpath and Home Assistant Ingress deployment
+- **WHEN** a self-hoster needs itemized beneath a static subpath or behind Home Assistant Ingress
+- **THEN** the page documents `BASE_PATH=/itemized` with `BASE_URL` including the public subpath, `TRUST_INGRESS_HEADER=true` for a trusted Home Assistant Ingress proxy, the requirement that `BASE_URL` stays a stable direct URL for printed labels, and the OIDC limitation through dynamic ingress prefixes
+
 ### Requirement: Configuration and Universal Label Printing reference page
-The Configuration page (`/configuration/`) SHALL document all supported environment variables, OIDC SSO options, optional LLM UPC normalization settings, demo mode settings, and universal label printing setup including all supported printer drivers, label sizing, product label modes, and the Visual Label Designer.
+The Configuration page (`/configuration/`) SHALL document all supported environment variables, OIDC SSO options, optional LLM UPC normalization and receipt matching settings, household currency settings, demo mode settings, and universal label printing setup including all supported printer drivers, label sizing, product label modes, and the Visual Label Designer.
 
 #### Scenario: Environment variable reference
 - **WHEN** an administrator visits `/configuration/`
-- **THEN** a structured reference table lists every documented variable (`PORT`, `DB_PATH`, `PUID`, `PGID`, `BASE_URL`, `TRUST_PROXY`, `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_AUTO_PROVISION`, `OIDC_FORCE`, `LLM_PROVIDER`, `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY`, `DEMO_MODE`, `DEMO_RESET_INTERVAL`) with defaults and descriptions, noting which settings can also be edited in the in-app Settings UI
+- **THEN** a structured reference table lists every documented variable (`PORT`, `DB_PATH`, `PUID`, `PGID`, `BASE_URL`, `BASE_PATH`, `TRUST_PROXY`, `TRUST_INGRESS_HEADER`, `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_AUTO_PROVISION`, `OIDC_FORCE`, `LLM_PROVIDER`, `LLM_MODEL`, `LLM_RECEIPT_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY`, `DEMO_MODE`, `DEMO_RESET_INTERVAL`) with defaults and descriptions, noting which settings can also be edited in the in-app Settings UI
+
+#### Scenario: Household currency and receipt matching settings
+- **WHEN** an administrator configures prices or receipt matching
+- **THEN** the page identifies the in-app household **Currency** under Settings → General (default `USD`) used to format and parse prices, and the independent **Receipt Matching Model** under Settings → AI & Classification, notes that `LLM_RECEIPT_MODEL` enables receipt matching without enabling UPC classification, and notes that the receipt feature is optional Beta functionality
 
 #### Scenario: Universal label printing drivers reference
 - **WHEN** a user evaluates which label printer to buy or connect on `/configuration/#printing`
@@ -52,7 +60,7 @@ The Install page (`/install/`) SHALL guide users through installing itemized as 
 
 #### Scenario: Installing on iOS, Android, or desktop
 - **WHEN** a visitor opens `/install/`
-- **THEN** the page provides clear step-by-step instructions for adding itemized to the home screen from iOS Safari, Android Chrome, and desktop Chromium/Edge browsers, plus a note that USB and Bluetooth barcode scanners work directly on desktop and mobile in the Scan / Action view
+- **THEN** the page provides clear step-by-step instructions for adding itemized to the home screen from iOS Safari, Android Chrome, and desktop Chromium/Edge browsers, plus a note that USB and Bluetooth barcode scanners work directly on desktop and mobile in the Scan view
 
 #### Scenario: Previewing the mobile PWA interface
 - **WHEN** a visitor views `/install/`

@@ -4,7 +4,7 @@ import { NAV, SITE } from '../lib/site';
 ---
 <Base
   title="Security"
-  description="Itemized’s security controls for self-hosters (authentication, non-root containers, reverse proxy rate limiting, sandboxed demo mode) and how to report vulnerabilities."
+  description="Itemized’s security controls for self-hosters (authentication, non-root containers, reverse proxy rate limiting, sandboxed demo mode, and in-memory receipt uploads) and how to report vulnerabilities."
 >
   <header class="page-head">
     <div class="wrap">
@@ -31,6 +31,9 @@ import { NAV, SITE } from '../lib/site';
         </li>
         <li>
           <strong>HTTPS for camera access &amp; Web Push:</strong> Serving itemized over HTTPS protects credentials in transit and satisfies browser security requirements for mobile camera barcode scanning and Web Push (VAPID) notifications. See <a href={`${NAV.selfHost}#https`}>HTTPS &amp; Reverse Proxy</a>.
+        </li>
+        <li>
+          <strong>Receipt upload limits and in-memory processing:</strong> Match Receipt accepts 1 to 4 size-capped images, sends them only to the vision provider you configure, and processes them in memory for matching. Receipt images are never written to the database or filesystem, and receipt matching is disabled in demo mode.
         </li>
         <li>
           <strong>Sandboxed public demo mode:</strong> When <code>DEMO_MODE=true</code> is enabled, outbound printer, OIDC, and LLM calls are sandboxed, UPC lookups are rate-limited to 5/min, and sample data resets automatically on <code>DEMO_RESET_INTERVAL</code>.

@@ -7,7 +7,7 @@ import { NAV, SITE } from '../lib/site';
 ---
 <Base
   title="Self-Host Quick Start"
-  description="Deploy itemized with Docker Compose, Docker Run, or Unraid Community Apps, and configure HTTPS for mobile barcode scanning."
+  description="Deploy itemized with Docker Compose, Docker Run, or Unraid Community Apps, configure HTTPS for mobile barcode scanning, and run beneath a subpath or behind Home Assistant Ingress."
 >
   <header class="page-head">
     <div class="wrap">
@@ -21,6 +21,7 @@ import { NAV, SITE } from '../lib/site';
         <a href="#docker-run">Docker Run</a>
         <a href="#unraid">Unraid</a>
         <a href="#https">HTTPS &amp; Reverse Proxy</a>
+        <a href="#ingress">Subpath &amp; Ingress</a>
       </nav>
     </div>
   </header>
@@ -96,6 +97,40 @@ import { NAV, SITE } from '../lib/site';
         </a>
         <a class="btn btn-secondary" href={NAV.install}>Install Mobile PWA</a>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="ingress" aria-labelledby="ingress-title">
+    <div class="wrap prose">
+      <p class="kicker">Subpath &amp; Ingress</p>
+      <h2 id="ingress-title">Run beneath a path or inside Home Assistant</h2>
+      <p>
+        The same binary and image serve at the origin root by default, beneath a stable public subpath, or behind Home Assistant Ingress. The embedded SPA is not rebuilt per deployment.
+      </p>
+
+      <h3>Static public subpath</h3>
+      <ul>
+        <li>Set <code>BASE_PATH=/itemized</code> when itemized should live beneath a public path.</li>
+        <li>Set <code>BASE_URL=https://home.example.com/itemized</code> so generated links, printed QR labels, and OIDC redirect callbacks include the subpath.</li>
+        <li>Your reverse proxy may preserve or strip the prefix when forwarding. Both request shapes are supported.</li>
+      </ul>
+
+      <h3>Home Assistant Ingress</h3>
+      <ul>
+        <li>Set <code>TRUST_INGRESS_HEADER=true</code> only when itemized is reachable exclusively through a Home Assistant Ingress proxy you control.</li>
+        <li>Keep a stable direct <code>BASE_URL</code> such as <code>https://home.example.com/itemized</code> for printed labels. Never use an ingress URL, because its token changes and printed labels would stop resolving.</li>
+        <li>Continue using normal itemized login. OIDC is not guaranteed through dynamic ingress prefixes, so use local login under Home Assistant or a stable subpath for OIDC.</li>
+      </ul>
+
+      <div class="callout callout-warn">
+        <p>
+          <strong>Trust the ingress header only behind a proxy you control.</strong> A malformed <code>X-Ingress-Path</code> value is rejected with HTTP 400, but a trusted header still controls generated links and cookie paths.
+        </p>
+      </div>
+
+      <p>
+        See the <a href={`${NAV.docs}self-hosting/index.html#subpath-and-home-assistant-ingress`}>subpath and Home Assistant Ingress documentation</a> for proxy examples and configuration details.
+      </p>
     </div>
   </section>
 </Base>
