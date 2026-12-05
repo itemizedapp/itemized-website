@@ -146,15 +146,6 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         summary: 'When a vision model is configured, attach 1 to 4 receipt photos from In Cart to match the store and unit prices onto staged items. Review or reassign unmatched receipt lines, adjust Each | Total prices, and apply every edit in one step. Receipt matching is optional and independent of product-name classification.',
       },
     ],
-    screenshots: [
-      {
-        src: '/docs/assets/price-history.png',
-        alt: 'itemized product page showing Price History with Last Price, Lowest Price, normalized unit price, and grouped purchase entries',
-        caption: 'Per-product Price History with Last Price, Lowest Price, and normalized unit pricing.',
-        width: 2560,
-        height: 1600,
-      },
-    ],
   },
   {
     id: 'barcode-and-qr-scanning',
