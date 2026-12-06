@@ -66,6 +66,27 @@ export const ENV_VARS: EnvVar[] = [
     inAppEditable: false,
   },
   {
+    name: 'AUTH_MODE',
+    defaultValue: 'local',
+    description: 'Authentication mode: local (default) or home_assistant for the itemized-ha-app add-on. Home Assistant mode authenticates browser visits from trusted Supervisor headers, disables local/OIDC sign-in, and accepts only itm_... Personal API Tokens as Bearer credentials.',
+    category: 'core',
+    inAppEditable: false,
+  },
+  {
+    name: 'HA_TRUSTED_PROXIES',
+    defaultValue: '172.30.32.2/32',
+    description: 'Comma-separated CIDRs or IPs of direct TCP peers allowed to supply X-Remote-User-*, X-Ingress-Path, and X-Forwarded-* headers when AUTH_MODE=home_assistant (defaults to the Home Assistant Supervisor Ingress peer).',
+    category: 'core',
+    inAppEditable: false,
+  },
+  {
+    name: 'HA_APP_SLUG',
+    defaultValue: '(empty)',
+    description: 'Home Assistant App slug exported by Supervisor (for example 727c692a_itemized). Used in home_assistant mode to derive stable /app/<slug>/go/... QR label URLs when BASE_URL is unset.',
+    category: 'core',
+    inAppEditable: false,
+  },
+  {
     name: 'OIDC_ISSUER',
     defaultValue: '(disabled)',
     description: 'OIDC issuer discovery URL (uses Authorization Code flow with PKCE).',

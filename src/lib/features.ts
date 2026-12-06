@@ -210,8 +210,8 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
   {
     id: 'notifications-and-integrations',
     kicker: 'Notifications & API',
-    title: 'Daily push digests, Personal API Tokens, and Home Assistant',
-    lede: 'Stay ahead of expiring food with native Web Push digests and connect itemized to Home Assistant, iOS Shortcuts, and custom scripts.',
+    title: 'Daily push digests and Personal API Tokens',
+    lede: 'Stay ahead of expiring food with native Web Push digests and connect itemized to iOS Shortcuts, recipe managers, and custom scripts.',
     icon: 'bell',
     items: [
       {
@@ -223,8 +223,8 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         summary: 'Create revocable Bearer tokens (itm_...) with optional expiration, stored as SHA-256 hashes and inheriting your account role even when Force OIDC is enabled.',
       },
       {
-        title: 'Home Assistant REST summary and automations',
-        summary: 'Poll GET /api/summary with Home Assistant’s built-in REST integration (no HACS component required) or call /api/* endpoints from iOS Shortcuts, Mealie/Tandoor bridges, and shell scripts.',
+        title: 'REST API and live event stream',
+        summary: 'Poll GET /api/summary, subscribe to GET /api/events over Server-Sent Events, or call /api/* endpoints from iOS Shortcuts, Mealie or Tandoor bridges, and shell scripts.',
       },
     ],
     screenshots: [
@@ -234,6 +234,27 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         caption: 'Per-user Web Push device enrollment and configurable daily digest schedules.',
         width: 2560,
         height: 1600,
+      },
+    ],
+  },
+  {
+    id: 'home-assistant',
+    kicker: 'Home Assistant',
+    title: 'First-party Home Assistant App and HACS integration',
+    lede: 'Run itemized directly inside Home Assistant OS or Supervised and connect live inventory entities, two-way shopping lists, and Assist actions with no manual YAML.',
+    icon: 'home',
+    items: [
+      {
+        title: 'First-party Home Assistant App (itemized-ha-app)',
+        summary: 'Install in one click via My Home Assistant to run itemized in your sidebar via Ingress with native Home Assistant user sign-in (Admin and Member roles), synced dark mode, cold SQLite backups, and stable /app/<slug> QR labels.',
+      },
+      {
+        title: 'HACS integration (itemized-hass) with live sync & Assist',
+        summary: 'Auto-detects a local App or connects to an external server via /pair browser approval. Streams SSE updates to 4 sensors (Due soon, Overdue, Shopping list, In stock items), an expiration calendar, a two-way todo shopping list, and 6 native actions for automations, scripts, and Assist or LLM pipelines.',
+      },
+      {
+        title: 'Integration blueprints or zero-HACS REST',
+        summary: 'Use integration-native blueprints for actionable expiration notifications and store-zone reminders with no rest_command or secrets.yaml, or connect zero-HACS setups with Home Assistant REST sensors on GET /api/summary and YAML blueprints.',
       },
     ],
   },
@@ -297,7 +318,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     id: 'self-hosting',
     kicker: 'Architecture',
     title: 'Zero-dependency self-hosting',
-    lede: 'Run it on a mini PC, NAS, Raspberry Pi, or Unraid server with minimal footprint and straightforward backups.',
+    lede: 'Run it on a mini PC, NAS, Raspberry Pi, Unraid server, or Home Assistant OS with minimal footprint and straightforward backups.',
     icon: 'server',
     items: [
       {
@@ -309,8 +330,8 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         summary: 'Your entire household inventory lives in one /data/itemized.db file that is simple to inspect, move, and back up.',
       },
       {
-        title: 'Multi-arch containers and Unraid template',
-        summary: 'Pre-built linux/amd64 and linux/arm64 images on GitHub Container Registry plus an official Unraid Community Apps XML template.',
+        title: 'Multi-arch containers, Unraid, and Home Assistant App',
+        summary: 'Pre-built linux/amd64 and linux/arm64 images on GitHub Container Registry, an official Unraid Community Apps XML template, and the first-party itemized-ha-app for Home Assistant OS and Supervised.',
       },
     ],
   },

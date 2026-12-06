@@ -7,7 +7,7 @@ import { NAV, SITE } from '../lib/site';
 ---
 <Base
   title="Self-Host Quick Start"
-  description="Deploy itemized with Docker Compose, Docker Run, or Unraid Community Apps, configure HTTPS for mobile barcode scanning, and run beneath a subpath or behind Home Assistant Ingress."
+  description="Deploy itemized with Docker Compose, Docker Run, Unraid Community Apps, or the first-party Home Assistant App, configure HTTPS for mobile barcode scanning, and run beneath a subpath or behind Home Assistant Ingress."
 >
   <header class="page-head">
     <div class="wrap">
@@ -20,6 +20,7 @@ import { NAV, SITE } from '../lib/site';
         <a href="#docker-compose">Docker Compose</a>
         <a href="#docker-run">Docker Run</a>
         <a href="#unraid">Unraid</a>
+        <a href="#home-assistant">Home Assistant</a>
         <a href="#https">HTTPS &amp; Reverse Proxy</a>
         <a href="#ingress">Subpath &amp; Ingress</a>
       </nav>
@@ -73,7 +74,57 @@ import { NAV, SITE } from '../lib/site';
     </div>
   </section>
 
-  <section class="section section-alt" id="https" aria-labelledby="https-title">
+  <section class="section section-alt" id="home-assistant" aria-labelledby="ha-title">
+    <div class="wrap prose">
+      <p class="kicker">Home Assistant</p>
+      <h2 id="ha-title">Home Assistant App &amp; Integration</h2>
+      <p>
+        For Home Assistant OS and Supervised systems, the first-party Home Assistant App (<a href={SITE.haAppRepo}><code>itemizedapp/itemized-ha-app</code></a>) packages the official multi-architecture image for one-click deployment. It opens directly in your Home Assistant sidebar through Ingress with no reverse proxy or port forwarding required.
+      </p>
+      <div class="cta-row" style="margin-block: 1.25rem;">
+        <a class="btn btn-primary" href={SITE.haAppInstall} target="_blank" rel="noopener noreferrer">
+          <span>Add App Repository to Home Assistant</span>
+          <Icon name="external-link" size={16} />
+        </a>
+        <a class="btn btn-secondary" href={SITE.haAppRepo} target="_blank" rel="noopener noreferrer">
+          <span>itemized-ha-app on GitHub</span>
+          <Icon name="external-link" size={16} />
+        </a>
+      </div>
+      <ul>
+        <li>
+          <strong>One-click or manual install:</strong> Use the My Home Assistant button above, or open <strong>Settings -&gt; Apps -&gt; App Store</strong> (or <strong>Add-ons -&gt; Add-on Store</strong>), choose <strong>Repositories</strong>, and add <code>{SITE.haAppRepo}</code>.
+        </li>
+        <li>
+          <strong>Sidebar Ingress and default <code>auth_mode: home_assistant</code>:</strong> Home Assistant signs users in automatically from Supervisor's trusted <code>X-Remote-User-*</code> headers (<code>system-admin</code> maps to <strong>Admin</strong>; other users map to <strong>Member</strong>). Browser sessions are stateless so rotating Ingress tokens never sign users out, and Home Assistant dark mode syncs automatically when your appearance preference is set to <strong>System</strong>. Local login (<code>auth_mode: local</code>) and an optional published port (<code>8080/tcp</code>) remain available in the App Configuration tab.
+        </li>
+        <li>
+          <strong>Stable <code>/app/&lt;slug&gt;</code> QR labels:</strong> Supervisor exports <code>HA_APP_SLUG</code>, so printed QR labels encode stable <code>/app/&lt;slug&gt;/go/...</code> panel links rather than rotating Ingress tokens. Leave <code>base_url</code> empty unless labels printed from a LAN browser must resolve remotely (for example, via Nabu Casa).
+        </li>
+        <li>
+          <strong>Cold SQLite backups:</strong> The App configures <code>backup: cold</code> so Home Assistant briefly stops itemized while backing up <code>/data/itemized.db</code> for a clean SQLite WAL snapshot.
+        </li>
+      </ul>
+
+      <h3>Pair with the Home Assistant integration</h3>
+      <p>
+        Connect the <a href={SITE.haIntegrationRepo}><code>itemizedapp/itemized-hass</code></a> custom integration to any itemized instance (local Home Assistant App or external server) for live Server-Sent Events sync (<code>GET /api/events</code>), 4 inventory sensors, an expiration calendar, a two-way <code>todo</code> shopping list, 6 native actions (for automations, scripts, and Assist/LLM pipelines), and integration-native blueprints.
+      </p>
+      <ul>
+        <li>
+          <strong>Install via HACS:</strong> Search for <strong>itemized</strong> in HACS, add <code>{SITE.haIntegrationRepo}</code> as a custom integration repository if not yet in the default store, or open the <a href={SITE.haIntegrationHacs} target="_blank" rel="noopener noreferrer">My Home Assistant HACS link</a>, then restart Home Assistant.
+        </li>
+        <li>
+          <strong>Connect and pair:</strong> Open <strong>Settings -&gt; Devices &amp; services -&gt; Add integration -&gt; itemized</strong> (or use the <a href={SITE.haIntegrationConfigFlow} target="_blank" rel="noopener noreferrer">My Home Assistant Add integration link</a>). Local App installs are auto-detected (open the App from the sidebar once as a Home Assistant admin first); external servers accept a direct URL. Approve the <code>/pair/&lt;code&gt;</code> prompt in itemized to mint a dedicated <code>itm_...</code> Personal API Token automatically, or enter a token manually.
+        </li>
+      </ul>
+      <p>
+        Prefer zero custom components? Read <a href={`${NAV.docs}configure/api-tokens-and-integrations.html`}>API tokens and integrations</a> and <a href={`${NAV.docs}configure/home-assistant-blueprints.html`}>Home Assistant blueprints</a> for REST-only YAML setup.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="https" aria-labelledby="https-title">
     <div class="wrap prose">
       <p class="kicker">Required for mobile scanning &amp; push</p>
       <h2 id="https-title">HTTPS &amp; Reverse Proxy</h2>
@@ -100,7 +151,7 @@ import { NAV, SITE } from '../lib/site';
     </div>
   </section>
 
-  <section class="section" id="ingress" aria-labelledby="ingress-title">
+  <section class="section section-alt" id="ingress" aria-labelledby="ingress-title">
     <div class="wrap prose">
       <p class="kicker">Subpath &amp; Ingress</p>
       <h2 id="ingress-title">Run beneath a path or inside Home Assistant</h2>
@@ -116,6 +167,11 @@ import { NAV, SITE } from '../lib/site';
       </ul>
 
       <h3>Home Assistant Ingress</h3>
+      <div class="callout">
+        <p>
+          <strong>Using Home Assistant OS or Supervised?</strong> Install the first-party <a href="#home-assistant">Home Assistant App</a> instead of configuring <code>TRUST_INGRESS_HEADER</code> manually. It enables <code>AUTH_MODE=home_assistant</code>, sidebar Ingress, synced dark mode, and stable <code>/app/&lt;slug&gt;</code> QR labels out of the box.
+        </p>
+      </div>
       <ul>
         <li>Set <code>TRUST_INGRESS_HEADER=true</code> only when itemized is reachable exclusively through a Home Assistant Ingress proxy you control.</li>
         <li>Keep a stable direct <code>BASE_URL</code> such as <code>https://home.example.com/itemized</code> for printed labels. Never use an ingress URL, because its token changes and printed labels would stop resolving.</li>
