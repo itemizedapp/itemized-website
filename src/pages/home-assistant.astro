@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { NAV, SITE } from '../lib/site';
+
+const entityHighlights = [
+  {
+    icon: 'bell',
+    title: '4 live inventory sensors',
+    body: 'Track Due soon, Overdue, Shopping list count, and In stock items inside Home Assistant dashboards and automations, updated immediately over Server-Sent Events (GET /api/events).',
+  },
+  {
+    icon: 'shopping-cart',
+    title: 'Expiration calendar & two-way todo list',
+    body: 'View upcoming food expiry dates on a Home Assistant calendar entity and manage groceries from a two-way todo shopping list synced with itemized’s Shopping workspace.',
+  },
+  {
+    icon: 'home',
+    title: '6 native actions for Assist & automations',
+    body: 'Call resolve_product, consume_item, add_item, toggle_shopping_list, print_label, and snooze_item from Home Assistant automations, scripts, Assist voice commands, and LLM pipelines, plus integration-native blueprints.',
+  },
+] as const;
+---
+<Base
+  title="Home Assistant Pantry & Expiry App (Add-on) & HACS"
+  description="Run itemized as a Home Assistant App/Add-on with Ingress and pair the itemized-hass HACS integration for sensors, expiry calendar, todo list, and 6 actions."
+  breadcrumbs={[
+    { name: 'Home', href: NAV.home },
+    { name: 'Home Assistant', href: NAV.homeAssistant },
+  ]}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Home Assistant</p>
+      <h1>Home Assistant pantry and food expiration tracker</h1>
+      <p class="lede">
+        Run itemized directly inside Home Assistant OS or Supervised as a first-party App (formerly called Add-on), and connect any itemized server through the <code>itemized-hass</code> HACS custom integration.
+      </p>
+      <nav class="jump-nav" aria-label="Home Assistant sections">
+        <a href="#ha-app">Home Assistant App / Add-on</a>
+        <a href="#hacs-integration">HACS Integration</a>
+        <a href="#assist-and-entities">Sensors, Calendar, Todo &amp; Actions</a>
+        <a href="#rest-option">Zero-HACS REST Option</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section" id="ha-app" aria-labelledby="ha-app-title">
+    <div class="wrap prose">
+      <p class="kicker">First-party App / Add-on</p>
+      <h2 id="ha-app-title">Home Assistant App (Add-on): <code>itemized-ha-app</code></h2>
+      <p>
+        For Home Assistant OS and Supervised systems, <a href={SITE.haAppRepo}><code>itemizedapp/itemized-ha-app</code></a> packages the multi-architecture Go + SQLite image for one-click installation. Itemized opens directly in your Home Assistant sidebar over Ingress with no reverse proxy or port forwarding required.
+      </p>
+      <div class="cta-row" style="margin-block: 1.25rem;">
+        <a class="btn btn-primary" href={SITE.haAppInstall} target="_blank" rel="noopener noreferrer">
+          <span>Add App Repository to Home Assistant</span>
+          <Icon name="external-link" size={16} />
+        </a>
+        <a class="btn btn-secondary" href={SITE.haAppRepo} target="_blank" rel="noopener noreferrer">
+          <span>itemized-ha-app on GitHub</span>
+          <Icon name="external-link" size={16} />
+        </a>
+      </div>
+      <ul>
+        <li>
+          <strong>One-click or store install:</strong> Use the My Home Assistant button above, or open <strong>Settings -&gt; Apps -&gt; App Store</strong> (or <strong>Add-ons -&gt; Add-on Store</strong>), choose <strong>Repositories</strong>, and add <code>{SITE.haAppRepo}</code>.
+        </li>
+        <li>
+          <strong>Ingress &amp; automatic user sign-in (<code>auth_mode: home_assistant</code>):</strong> Supervisor’s trusted <code>X-Remote-User-*</code> headers authenticate Home Assistant users automatically (<code>system-admin</code> maps to <strong>Admin</strong>; other users map to <strong>Member</strong>). Stateless browser sessions prevent rotating Ingress tokens from logging you out, and dark mode syncs with Home Assistant when your appearance theme is <strong>System</strong>.
+        </li>
+        <li>
+          <strong>Cold SQLite backups &amp; optional direct port:</strong> Configures <code>backup: cold</code> so Home Assistant briefly stops itemized while capturing a clean <code>/data/itemized.db</code> snapshot. Local login (<code>auth_mode: local</code>) and an optional published port (<code>8080/tcp</code>) are available in the App Configuration tab.
+        </li>
+      </ul>
+      <div class="callout">
+        <p>
+          <strong><code>HA_APP_SLUG</code> and <code>BASE_URL</code> for printed QR labels:</strong> Supervisor exports <code>HA_APP_SLUG</code> so printed QR labels encode stable <code>/app/&lt;slug&gt;/go/...</code> panel links rather than expiring Ingress URLs. Leave <code>base_url</code> empty for local panel links, or set <code>base_url</code> (for example to your Nabu Casa or reverse-proxy HTTPS URL) when QR labels printed on your LAN must resolve remotely.
+        </p>
+      </div>
+      <p>
+        Read the <a href={`${NAV.docs}self-hosting/home-assistant.html`}>Home Assistant App documentation</a> or see <a href={`${NAV.selfHost}#home-assistant`}>Self-Host Quick Start</a> for container and reverse proxy options.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="hacs-integration" aria-labelledby="hacs-title">
+    <div class="wrap prose">
+      <p class="kicker">HACS Custom Integration</p>
+      <h2 id="hacs-title">Pair with <code>itemized-hass</code> for live entities &amp; Assist</h2>
+      <p>
+        Connect <a href={SITE.haIntegrationRepo}><code>itemizedapp/itemized-hass</code></a> to either the local Home Assistant App or an external Docker/Unraid itemized server. Changes stream in real time over Server-Sent Events (<code>GET /api/events</code>) with no polling delay.
+      </p>
+      <div class="cta-row" style="margin-block: 1.25rem;">
+        <a class="btn btn-primary" href={SITE.haIntegrationHacs} target="_blank" rel="noopener noreferrer">
+          <span>Open in HACS (My Home Assistant)</span>
+          <Icon name="external-link" size={16} />
+        </a>
+        <a class="btn btn-secondary" href={SITE.haIntegrationConfigFlow} target="_blank" rel="noopener noreferrer">
+          <span>Add Integration in Home Assistant</span>
+          <Icon name="external-link" size={16} />
+        </a>
+        <a class="btn btn-secondary" href={SITE.haIntegrationRepo} target="_blank" rel="noopener noreferrer">
+          <span>itemized-hass on GitHub</span>
+          <Icon name="external-link" size={16} />
+        </a>
+      </div>
+      <ul>
+        <li>
+          <strong>Install via HACS:</strong> Search for <strong>itemized</strong> in HACS, add <code>{SITE.haIntegrationRepo}</code> as a custom integration repository if needed, or click the My Home Assistant link above and restart Home Assistant.
+        </li>
+        <li>
+          <strong>Auto-detection &amp; one-click <code>/pair/&lt;code&gt;</code> setup:</strong> Local App installs are detected automatically (open the App once from the sidebar as an admin first); external instances accept a direct URL. Approve the <code>/pair/&lt;code&gt;</code> prompt in itemized to mint a dedicated <code>itm_...</code> Personal API Token automatically, or enter a token manually.
+        </li>
+      </ul>
+      <p>
+        Read the full <a href={`${NAV.docs}configure/home-assistant.html`}>Home Assistant integration guide</a> for entity IDs, reconfiguration, and diagnostics.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="assist-and-entities" aria-labelledby="entities-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Live Sync &amp; Voice</p>
+        <h2 id="entities-title">Sensors, expiration calendar, two-way todo list &amp; 6 native actions</h2>
+        <p class="lede">
+          Use live inventory state in dashboards, morning food-expiry alerts, grocery-store zone notifications, and Assist voice pipelines.
+        </p>
+      </div>
+      <div class="grid-3">
+        {entityHighlights.map((item) => (
+          <article class="card">
+            <div class="card-icon"><Icon name={item.icon} size={20} /></div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="rest-option" aria-labelledby="rest-title">
+    <div class="wrap prose">
+      <p class="kicker">Zero-HACS Alternative</p>
+      <h2 id="rest-title">REST sensors &amp; YAML blueprints without custom components</h2>
+      <p>
+        Prefer zero custom integrations? Poll <code>GET /api/summary</code> directly with a Personal API Token (<code>itm_...</code>) and import itemized’s Home Assistant YAML blueprints for actionable expiration notifications and store-zone shopping reminders.
+      </p>
+      <div class="cta-row" style="margin-top: 1.5rem;">
+        <a class="btn btn-primary" href={SITE.demo}>
+          <span>Try Live Demo</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a class="btn btn-secondary" href={`${NAV.docs}configure/home-assistant-blueprints.html`}>REST Blueprints Guide</a>
+        <a class="btn btn-secondary" href={`${NAV.docs}configure/api-tokens-and-integrations.html`}>API Tokens Guide</a>
+        <a class="btn btn-secondary" href={NAV.compareGrocy}>itemized vs. Grocy</a>
+      </div>
+    </div>
+  </section>
+</Base>

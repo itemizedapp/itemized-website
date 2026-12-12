@@ -4,13 +4,13 @@ import Icon from '../components/Icon.astro';
 import { NAV, SITE } from '../lib/site';
 ---
 <Base
-  title="About"
-  description="Itemized's mission to reduce household food waste, how its single-binary Go and SQLite architecture stays simple, and how to follow or contribute on GitHub."
+  title="About itemized: Open-Source Pantry Inventory"
+  description="Why itemized exists: a free, AGPL-3.0 self-hosted pantry and food expiration tracker built on one Go binary and SQLite WAL to help cut household food waste."
 >
   <header class="page-head">
     <div class="wrap">
       <p class="kicker">About</p>
-      <h1>Practical home inventory, on a mission to reduce food waste.</h1>
+      <h1>Practical pantry inventory, on a mission to reduce food waste.</h1>
       <p class="lede">
         Itemized was built to help households waste less food by making tracking your pantry, fridge, freezers, and storage shelves fast enough that everyone actually uses it.
       </p>
@@ -51,7 +51,8 @@ import { NAV, SITE } from '../lib/site';
         </a>
         <a class="btn btn-secondary" href={SITE.issues}>Report an Issue</a>
         <a class="btn btn-secondary" href={SITE.demo}>Try Live Demo</a>
-        <a class="btn btn-ghost" href={NAV.selfHost}>Self-Host Guide</a>
+        <a class="btn btn-secondary" href={NAV.selfHost}>Self-Host Guide</a>
+        <a class="btn btn-secondary" href={NAV.compareGrocy}>itemized vs. Grocy</a>
       </div>
     </div>
   </section>

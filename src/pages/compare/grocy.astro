@@ -1,0 +1,189 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { NAV, SITE } from '../../lib/site';
+
+const comparisonRows = [
+  {
+    area: 'Primary focus & scope',
+    itemized: 'Purpose-built pantry, fridge, and freezer inventory, food expiration/expiry tracking, synced shopping, Price History, and label printing.',
+    grocy: 'Broad household ERP covering stock, recipes, meal planning, chores, tasks, batteries, and equipment tracking.',
+  },
+  {
+    area: 'Storage locations & categories',
+    itemized: 'Arbitrary nested hierarchies (such as Kitchen -> Refrigerator -> Crisper Drawer) and nested categories with an optional starter taxonomy.',
+    grocy: 'Flat lists for locations and product groups.',
+  },
+  {
+    area: 'Product onboarding friction',
+    itemized: 'Scan retail UPC/EAN barcodes with automatic OpenFoodFacts lookup and optional Anthropic, OpenAI, Gemini, or local Ollama standardization and merging.',
+    grocy: 'Manual master-data setup (product, location, quantity units, conversions) or separate community tools such as Barcode Buddy.',
+  },
+  {
+    area: 'Shopping & put-away workflow',
+    itemized: 'Real-time synced Shopping workspace with shared Stores ordered by aisle, In Cart staging, Finish & Print batch labels, Put Away placement, and optional Beta receipt matching.',
+    grocy: 'Shopping list and purchase entry views, typically requiring separate steps for adding stock and printing labels.',
+  },
+  {
+    area: 'Barcode & label printing',
+    itemized: 'Built-in server-side QR labels, 3x3 Visual Label Designer, and 6 native drivers (Zebra ZPL :9100, Zebra ZSB IPP, Brother QL :9100, TSPL :9100, CUPS/AirPrint, Browser PDF) with no print daemon.',
+    grocy: 'Basic label output or community add-ons and external print scripts for thermal printers.',
+  },
+  {
+    area: 'Home Assistant integration',
+    itemized: 'First-party Home Assistant App / Add-on with Ingress and auto-login plus the itemized-hass HACS integration (SSE live updates, 4 sensors, expiry calendar, two-way todo list, and 6 native actions).',
+    grocy: 'Community add-on and community HACS integration.',
+  },
+  {
+    area: 'Stack & runtime footprint',
+    itemized: 'Single Go binary with embedded React SPA and one SQLite WAL file (/data/itemized.db) in a multi-arch container (linux/amd64 and linux/arm64).',
+    grocy: 'PHP application with SQLite.',
+  },
+] as const;
+
+const keyDifferences = [
+  {
+    icon: 'package',
+    title: 'Nested hierarchies instead of flat lists',
+    body: 'Model rooms, appliances, shelves, and drawers down to Kitchen -> Refrigerator -> Crisper Drawer or Garage -> Chest Freezer, so everyone in the household knows exactly where food sits.',
+  },
+  {
+    icon: 'scan-barcode',
+    title: 'Fast grocery onboarding with OpenFoodFacts + optional AI',
+    body: 'Scan an unknown retail barcode in the mobile PWA or with a USB scanner, pull product metadata from OpenFoodFacts, and optionally clean up messy names with Anthropic, OpenAI, Gemini, or local Ollama.',
+  },
+  {
+    icon: 'shopping-cart',
+    title: 'Synced Shopping workspace from aisle to Put Away',
+    body: 'Organize shared Stores by aisle category, scan or tap items into In Cart across household phones in real time, capture store and unit prices, batch-print labels on Finish & Print, and place items in Put Away.',
+  },
+  {
+    icon: 'printer',
+    title: 'Built-in thermal & PDF label printing',
+    body: 'Design item, product, and location QR labels on a 3x3 Visual Label Designer grid and print straight over LAN to Zebra ZPL, Zebra ZSB, Brother QL, TSPL, CUPS/AirPrint, or browser PDF with no companion server.',
+  },
+] as const;
+---
+<Base
+  title="itemized vs. Grocy: Self-Hosted Grocy Alternative"
+  description="Fair comparison of itemized vs. Grocy: nested locations, lower product-entry friction, synced shopping and put-away, built-in QR label printing, and HA sync."
+  breadcrumbs={[
+    { name: 'Home', href: NAV.home },
+    { name: 'itemized vs. Grocy', href: NAV.compareGrocy },
+  ]}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Comparison</p>
+      <h1>itemized vs. Grocy: a simpler self-hosted pantry alternative</h1>
+      <p class="lede">
+        Grocy is a mature, full-featured ERP for the whole home. Itemized is focused specifically on pantry, fridge, and freezer inventory, food expiration tracking, synced shopping, and built-in QR label printing with lower setup friction.
+      </p>
+      <nav class="jump-nav" aria-label="Comparison sections">
+        <a href="#comparison-table">Comparison table</a>
+        <a href="#key-differences">Key differences</a>
+        <a href="#which-to-choose">Which to choose</a>
+        <a href="#try-it">Try it yourself</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section" id="comparison-table" aria-labelledby="table-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Side by side</p>
+        <h2 id="table-title">How itemized and Grocy compare</h2>
+        <p class="lede">
+          Both projects are open-source, self-hosted, and keep your household inventory off third-party clouds. Their tradeoffs come down to scope and daily workflow speed.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table class="stack-table compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">itemized</th>
+              <th scope="col">Grocy</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparisonRows.map((row) => (
+              <tr>
+                <td class="row-head"><strong>{row.area}</strong></td>
+                <td data-label="itemized">{row.itemized}</td>
+                <td data-label="Grocy">{row.grocy}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="key-differences" aria-labelledby="diff-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Where itemized differs</p>
+        <h2 id="diff-title">Built for fast everyday pantry and grocery workflows</h2>
+        <p class="lede">
+          Itemized trades general household ERP modules for quick barcode onboarding, clear storage hierarchies, and hardware-ready label printing out of the box.
+        </p>
+      </div>
+      <div class="grid-2">
+        {keyDifferences.map((item) => (
+          <article class="card">
+            <div class="card-icon"><Icon name={item.icon} size={20} /></div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="which-to-choose" aria-labelledby="choose-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Honest fit</p>
+        <h2 id="choose-title">Choosing between Grocy and itemized</h2>
+        <p class="lede">
+          Pick the tool that matches how your household actually tracks groceries and home tasks.
+        </p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-icon"><Icon name="database" size={20} /></div>
+          <h3>Choose Grocy if...</h3>
+          <p>
+            You want one unified household ERP covering recipes, meal planning, chore schedules, battery tracking, tasks, and equipment logs alongside stock, and you are happy configuring detailed product master data and unit conversions up front.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-icon"><Icon name="package" size={20} /></div>
+          <h3>Choose itemized if...</h3>
+          <p>
+            You want a simpler Grocy alternative focused on pantry, fridge, and freezer inventory, food expiry alerts, nested storage locations, fast OpenFoodFacts barcode onboarding, a real-time synced Shopping workspace, built-in thermal or PDF QR label printing, and first-party Home Assistant App and HACS support.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="try-it" aria-labelledby="try-title">
+    <div class="wrap narrow">
+      <h2 id="try-title">Try itemized in 30 seconds or deploy with Docker</h2>
+      <p class="lede">
+        Explore the hourly-resetting live demo with no sign-up, spin up a single Go + SQLite container, or install directly inside Home Assistant.
+      </p>
+      <div class="cta-row" style="margin-top: 1.5rem;">
+        <a class="btn btn-primary btn-large" href={SITE.demo}>
+          <span>Try Live Demo</span>
+          <Icon name="arrow-right" size={18} />
+        </a>
+        <a class="btn btn-secondary btn-large" href={NAV.selfHost}>Self-Host Guide</a>
+        <a class="btn btn-secondary btn-large" href={NAV.homeAssistant}>Home Assistant Guide</a>
+        <a class="btn btn-secondary btn-large" href={NAV.labelPrinting}>Label Printing</a>
+      </div>
+    </div>
+  </section>
+</Base>

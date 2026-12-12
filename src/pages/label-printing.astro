@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { PRINTER_PROTOCOLS } from '../lib/config';
+import { NAV, SITE } from '../lib/site';
+
+const scanningModes = [
+  {
+    icon: 'scan-barcode',
+    title: 'Retail UPC/EAN scanning (no printer needed)',
+    body: 'Track groceries directly using existing retail barcodes with your phone camera PWA or a USB/Bluetooth scanner. Unknown codes query OpenFoodFacts automatically, and UPC scans ignore adjacent manufacturer QR codes.',
+  },
+  {
+    icon: 'tag',
+    title: 'Per-item, per-product & location QR labels',
+    body: 'Choose none, per_item (/go/i/:id), or per_product (/go/p/:id) labels per product, print location shelf labels (/go/l/:id), batch-print on Shopping Finish & Print, or auto-reprint when opening, freezing, or thawing updates a due date.',
+  },
+  {
+    icon: 'smartphone',
+    title: 'Native-camera QR Quick Actions',
+    body: 'Point your phone’s built-in camera at any printed itemized QR label to open a mobile QR Quick Action screen for one-tap Consume, Open, Transfer, Quick Add, or filtering inventory to that shelf.',
+  },
+] as const;
+---
+<Base
+  title="Pantry Barcode & QR Label Printing (ZPL, QL, TSPL)"
+  description="Scan retail UPC barcodes or print pantry QR labels with the Visual Label Designer to Zebra ZPL, Zebra ZSB, Brother QL, TSPL, CUPS/AirPrint, or browser PDF."
+  breadcrumbs={[
+    { name: 'Home', href: NAV.home },
+    { name: 'Barcode & Label Printing', href: NAV.labelPrinting },
+  ]}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Barcodes &amp; Labels</p>
+      <h1>Barcode scanning and pantry QR label printing</h1>
+      <p class="lede">
+        Track pantry, fridge, and freezer items with existing retail UPC barcodes and zero special hardware, or print custom QR labels straight from itemized to Zebra, Brother QL, TSPL, CUPS/AirPrint, or local browser PDF printers.
+      </p>
+      <nav class="jump-nav" aria-label="Label printing sections">
+        <a href="#upc-and-qr">UPC &amp; QR Workflows</a>
+        <a href="#supported-printers">Supported Printers</a>
+        <a href="#visual-designer">Visual Label Designer</a>
+        <a href="#qr-url-setup">BASE_URL &amp; Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section" id="upc-and-qr" aria-labelledby="upc-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Scanning &amp; Labels</p>
+        <h2 id="upc-title">UPC scanning and native-camera QR Quick Actions</h2>
+        <p class="lede">
+          Use the unified Scan workflow (Purchase, Consume, Open, Transfer, and Location Audit) with a phone camera, USB keyboard-wedge scanner, or pocket Bluetooth scanner.
+        </p>
+      </div>
+      <div class="grid-3">
+        {scanningModes.map((mode) => (
+          <article class="card">
+            <div class="card-icon"><Icon name={mode.icon} size={20} /></div>
+            <h3>{mode.title}</h3>
+            <p>{mode.body}</p>
+          </article>
+        ))}
+      </div>
+      <figure class="shot-stage">
+        <img
+          src="/docs/assets/scanner.png"
+          alt="itemized Scan workflow supporting mobile camera and USB/Bluetooth barcode scanning for Purchase, Consume, Open, Transfer, and Audit"
+          width="2560"
+          height="1600"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          Unified Scan workflow for phone cameras and USB/Bluetooth barcode scanners, plus native-camera QR Quick Actions.
+        </figcaption>
+      </figure>
+      <div class="cta-row" style="margin-top: 1.5rem;">
+        <a class="btn btn-secondary" href={`${NAV.docs}use/barcode-scanning.html`}>Read Barcode Scanning Docs</a>
+        <a class="btn btn-secondary" href={NAV.install}>Install Mobile PWA &amp; Hardware Scanners</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="supported-printers" aria-labelledby="printers-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Six Printer Drivers</p>
+        <h2 id="printers-title">Direct thermal, AirPrint/CUPS, and Browser PDF printing</h2>
+        <p class="lede">
+          Itemized renders labels on the server and sends print jobs directly over your LAN or to an exact-size browser PDF with no companion print server or external daemon.
+        </p>
+      </div>
+      <div class="grid-3">
+        {PRINTER_PROTOCOLS.map((proto) => (
+          <article class="card">
+            <div class="card-head-row">
+              <div class="card-icon" style="margin-bottom: 0;"><Icon name="printer" size={20} /></div>
+              {proto.badge && <span class="badge">{proto.badge}</span>}
+            </div>
+            <h3>{proto.name}</h3>
+            {proto.endpoint && <p>Example endpoint: <code>{proto.endpoint}</code></p>}
+            <p>{proto.notes}</p>
+            <ul class="printer-examples">
+              {proto.examples.map((model) => (
+                <li>{model}</li>
+              ))}
+            </ul>
+            {proto.link && (
+              <a class="card-link" href={proto.link.href} target="_blank" rel="noopener noreferrer">
+                <span>{proto.link.label}</span>
+                <Icon name="external-link" size={15} />
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="visual-designer" aria-labelledby="designer-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Visual Label Designer</p>
+        <h2 id="designer-title">Design item, product, and location labels at any size</h2>
+        <p class="lede">
+          Customize layouts visually in <strong>Settings -&gt; Label Printing -&gt; Label Designer</strong> without writing raw ZPL, raster, or TSPL commands.
+        </p>
+      </div>
+      <div class="prose">
+        <ul>
+          <li>
+            <strong>3x3 anchor grid &amp; per-field styling:</strong> Place the optional QR code and product/expiration/location fields on any cell from <code>Top Left</code> to <code>Bottom Right</code>, with independent text alignment (<code>Left</code>, <code>Center</code>, <code>Right</code>), font size, bold weight, and icons.
+          </li>
+          <li>
+            <strong>Live preview &amp; roll-size auto-detection:</strong> Switch across configured printers and label sizes in Live Preview, auto-detect loaded media on IPP printers, choose built-in presets like <code>2.25" x 1.25"</code> and Brother <code>DK-1209 62 x 29 mm</code>, or enter custom <code>mm</code>/<code>in</code> dimensions with die-cut or continuous media and DPI control.
+          </li>
+          <li>
+            <strong>Reset to Default anytime:</strong> Restore stock item, product, or location label templates in one click.
+          </li>
+        </ul>
+      </div>
+      <figure class="shot-stage">
+        <img
+          src="/docs/assets/settings-printers.png"
+          alt="itemized Label Printing configuration and Visual Label Designer showing the 3x3 anchor grid and live size preview"
+          width="2560"
+          height="1600"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          Printer profiles and the Visual Label Designer with a 3x3 anchor grid and live label preview.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="qr-url-setup" aria-labelledby="qr-url-title">
+    <div class="wrap prose">
+      <p class="kicker">Setup &amp; Links</p>
+      <h2 id="qr-url-title">Make sure printed QR codes open cleanly on phones</h2>
+      <div class="callout">
+        <p>
+          <strong>Set <code>BASE_URL</code> before printing labels.</strong> Behind a reverse proxy, set <code>BASE_URL</code> to your HTTPS URL (such as <code>https://itemized.example.com</code>) so native-camera QR scans open the Quick Action screen reliably. On Home Assistant OS/Supervised, the App sets stable <code>/app/&lt;slug&gt;/go/...</code> panel links automatically via <code>HA_APP_SLUG</code> unless you configure <code>base_url</code> for remote access.
+        </p>
+      </div>
+      <div class="cta-row" style="margin-top: 1.5rem;">
+        <a class="btn btn-primary" href={SITE.demo}>
+          <span>Try Live Demo</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a class="btn btn-secondary" href={`${NAV.docs}configure/label-printing.html`}>Label Printing Docs</a>
+        <a class="btn btn-secondary" href={NAV.configuration}>Configuration Reference</a>
+        <a class="btn btn-secondary" href={NAV.homeAssistant}>Home Assistant Guide</a>
+      </div>
+    </div>
+  </section>
+</Base>

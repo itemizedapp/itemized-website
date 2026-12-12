@@ -4,6 +4,7 @@ import '../styles/tokens.css';
 import '../styles/site.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import JsonLd from '../components/JsonLd.astro';
 import { SITE } from '../lib/site';
 
 interface Props {
@@ -11,9 +12,10 @@ interface Props {
   description: string;
   bareTitle?: boolean;
   noindex?: boolean;
+  breadcrumbs?: readonly { name: string; href: string }[];
 }
 
-const { title, description, bareTitle = false, noindex = false } = Astro.props;
+const { title, description, bareTitle = false, noindex = false, breadcrumbs } = Astro.props;
 const fullTitle = bareTitle ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(SITE.ogImage, SITE.url).href;
@@ -44,6 +46,19 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
     <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    {breadcrumbs && breadcrumbs.length > 0 && (
+      <JsonLd
+        data={{
+          '@type': 'BreadcrumbList',
+          itemListElement: breadcrumbs.map((crumb, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: crumb.name,
+            item: new URL(crumb.href, SITE.url).href,
+          })),
+        }}
+      />
+    )}
     <slot name="head" />
   </head>
   <body>

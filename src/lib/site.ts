@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'itemized',
-  tagline: 'Self-hosted household inventory management on a mission to reduce food waste, with expiration tracking, the synced Shopping workspace, store and price tracking with Price History and unit pricing, optional AI receipt matching, barcode scanning, universal label printing, and a visual label designer.',
+  tagline: 'Self-hosted pantry, fridge, and freezer inventory built to reduce food waste, with expiration tracking, a synced Shopping workspace, Price History, barcode scanning, QR label printing, and Home Assistant integration.',
   url: 'https://itemizedapp.com',
   demo: 'https://demo.itemizedapp.com',
   appRepo: 'https://github.com/itemizedapp/itemized',
@@ -16,7 +16,7 @@ export const SITE = {
   zebraZsb: 'https://www.zebra.com/content/smb/us/en.html',
   image: 'ghcr.io/itemizedapp/itemized:latest',
   ogImage: '/og-card.png',
-  ogAlt: 'itemized: self-hosted household inventory management interface',
+  ogAlt: 'itemized: self-hosted pantry inventory and food expiration tracker interface',
 } as const;
 
 export const NAV = {
@@ -26,6 +26,9 @@ export const NAV = {
   configuration: '/configuration/',
   install: '/install/',
   docs: '/docs/',
+  compareGrocy: '/compare/grocy/',
+  homeAssistant: '/home-assistant/',
+  labelPrinting: '/label-printing/',
   about: '/about/',
   security: '/security/',
   privacy: '/privacy/',
@@ -44,6 +47,8 @@ export const FOOTER_GROUPS: readonly { title: string; links: readonly { label: s
     title: 'Product',
     links: [
       { label: 'Features', href: NAV.features },
+      { label: 'Label printing', href: NAV.labelPrinting },
+      { label: 'Home Assistant', href: NAV.homeAssistant },
       { label: 'Live demo', href: SITE.demo },
       { label: 'Install as PWA', href: NAV.install },
     ],
@@ -53,13 +58,14 @@ export const FOOTER_GROUPS: readonly { title: string; links: readonly { label: s
     links: [
       { label: 'Documentation', href: NAV.docs },
       { label: 'Self-host quick start', href: NAV.selfHost },
-      { label: 'Configuration & printing', href: NAV.configuration },
+      { label: 'Configuration reference', href: NAV.configuration },
       { label: 'HTTPS reverse proxy', href: `${NAV.selfHost}#https` },
     ],
   },
   {
     title: 'Project',
     links: [
+      { label: 'itemized vs. Grocy', href: NAV.compareGrocy },
       { label: 'About', href: NAV.about },
       { label: 'Security', href: NAV.security },
       { label: 'Privacy', href: NAV.privacy },

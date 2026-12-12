@@ -17,10 +17,12 @@ function walkHtml(dir) {
 const htmlFiles = walkHtml(distDir);
 const errors = [];
 const titles = new Map();
+const expectedSitemapUrls = new Set();
 
 for (const file of htmlFiles) {
   const rel = path.relative(distDir, file);
   const is404 = rel === '404.html';
+  const isDocs = rel.startsWith('docs/');
   const rawHtml = fs.readFileSync(file, 'utf8');
   const doc = parse(rawHtml);
 
@@ -46,7 +48,23 @@ for (const file of htmlFiles) {
       errors.push(`${rel}: expected .brand wordmark "itemized", found "${brandText}"`);
     }
   }
-  if (!rel.startsWith('docs/')) {
+  for (const jsonLdScript of doc.querySelectorAll('script[type="application/ld+json"]')) {
+    const rawJson = jsonLdScript.text.trim();
+    if (!rawJson) {
+      errors.push(`${rel}: empty <script type="application/ld+json">`);
+      continue;
+    }
+    try {
+      JSON.parse(rawJson);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      errors.push(`${rel}: invalid JSON-LD (${msg})`);
+    }
+  }
+  if (!isDocs) {
+    if (!is404 && desc.length > 165) {
+      errors.push(`${rel}: <meta name="description"> too long (${desc.length} chars, max 165)`);
+    }
     const emDashMatches = rawHtml.match(/\u2014|&mdash;|&#8212;|&#x2014;/gi);
     if (emDashMatches) {
       errors.push(`${rel}: prohibited em dash found (${emDashMatches.length} occurrence${emDashMatches.length === 1 ? '' : 's'})`);
@@ -58,6 +76,14 @@ for (const file of htmlFiles) {
         errors.push(`${rel}: non-sentence-start "Itemized" found (${badCasing.join(', ')})`);
       }
     }
+    let prevHeading = 0;
+    for (const heading of doc.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main h6')) {
+      const level = Number(heading.tagName.slice(1));
+      if (prevHeading > 0 && level > prevHeading + 1) {
+        errors.push(`${rel}: skipped heading level h${prevHeading} -> h${level} inside <main>`);
+      }
+      prevHeading = level;
+    }
   }
 
   if (!is404) {
@@ -68,6 +94,8 @@ for (const file of htmlFiles) {
     }
     if (!canonical.startsWith('https://itemizedapp.com/')) {
       errors.push(`${rel}: invalid canonical "${canonical}"`);
+    } else {
+      expectedSitemapUrls.add(canonical);
     }
     if (!ogTitle) errors.push(`${rel}: missing og:title`);
     if (!ogDesc) errors.push(`${rel}: missing og:description`);
@@ -77,9 +105,31 @@ for (const file of htmlFiles) {
   }
 }
 
-for (const required of ['robots.txt', 'sitemap-index.xml', '404.html']) {
+for (const required of ['robots.txt', 'sitemap-index.xml', 'sitemap-0.xml', '404.html']) {
   if (!fs.existsSync(path.join(distDir, required))) {
     errors.push(`dist/: missing required file ${required}`);
+  }
+}
+
+const robotsPath = path.join(distDir, 'robots.txt');
+if (fs.existsSync(robotsPath)) {
+  const robotsTxt = fs.readFileSync(robotsPath, 'utf8');
+  if (!/^Sitemap:\s*https:\/\/itemizedapp\.com\/sitemap-index\.xml\s*$/m.test(robotsTxt)) {
+    errors.push('robots.txt: missing "Sitemap: https://itemizedapp.com/sitemap-index.xml" directive');
+  }
+}
+
+const sitemapPath = path.join(distDir, 'sitemap-0.xml');
+if (fs.existsSync(sitemapPath)) {
+  const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
+  const sitemapUrls = new Set();
+  for (const match of sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    sitemapUrls.add(match[1].trim());
+  }
+  for (const expectedUrl of expectedSitemapUrls) {
+    if (!sitemapUrls.has(expectedUrl)) {
+      errors.push(`sitemap-0.xml: missing canonical URL ${expectedUrl}`);
+    }
   }
 }
 

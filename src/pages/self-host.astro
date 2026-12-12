@@ -6,8 +6,8 @@ import { DOCKER_COMPOSE_SNIPPET, DOCKER_RUN_SNIPPET } from '../lib/config';
 import { NAV, SITE } from '../lib/site';
 ---
 <Base
-  title="Self-Host Quick Start"
-  description="Deploy itemized with Docker Compose, Docker Run, Unraid Community Apps, or the first-party Home Assistant App, configure HTTPS for mobile barcode scanning, and run beneath a subpath or behind Home Assistant Ingress."
+  title="Self-Host with Docker, Unraid & Home Assistant"
+  description="Deploy itemized in one Go + SQLite container with Docker Compose, Docker Run, Unraid, or the Home Assistant App/Add-on, plus HTTPS reverse proxy guidance."
 >
   <header class="page-head">
     <div class="wrap">
@@ -77,14 +77,18 @@ import { NAV, SITE } from '../lib/site';
   <section class="section section-alt" id="home-assistant" aria-labelledby="ha-title">
     <div class="wrap prose">
       <p class="kicker">Home Assistant</p>
-      <h2 id="ha-title">Home Assistant App &amp; Integration</h2>
+      <h2 id="ha-title">Home Assistant App (Add-on) &amp; Integration</h2>
       <p>
-        For Home Assistant OS and Supervised systems, the first-party Home Assistant App (<a href={SITE.haAppRepo}><code>itemizedapp/itemized-ha-app</code></a>) packages the official multi-architecture image for one-click deployment. It opens directly in your Home Assistant sidebar through Ingress with no reverse proxy or port forwarding required.
+        For Home Assistant OS and Supervised systems, the first-party Home Assistant App / Add-on (<a href={SITE.haAppRepo}><code>itemizedapp/itemized-ha-app</code></a>) packages the official multi-architecture image for one-click deployment. It opens directly in your Home Assistant sidebar through Ingress with no reverse proxy or port forwarding required.
       </p>
       <div class="cta-row" style="margin-block: 1.25rem;">
         <a class="btn btn-primary" href={SITE.haAppInstall} target="_blank" rel="noopener noreferrer">
           <span>Add App Repository to Home Assistant</span>
           <Icon name="external-link" size={16} />
+        </a>
+        <a class="btn btn-secondary" href={NAV.homeAssistant}>
+          <span>Full Home Assistant App &amp; HACS guide</span>
+          <Icon name="arrow-right" size={16} />
         </a>
         <a class="btn btn-secondary" href={SITE.haAppRepo} target="_blank" rel="noopener noreferrer">
           <span>itemized-ha-app on GitHub</span>

@@ -16,12 +16,19 @@ function walkHtml(dir) {
 
 const htmlFiles = walkHtml(distDir);
 const parsedCache = new Map();
+const rawHtmlCache = new Map();
 const idCache = new Map();
+
+function getRawHtml(filePath) {
+  if (!rawHtmlCache.has(filePath)) {
+    rawHtmlCache.set(filePath, fs.readFileSync(filePath, 'utf8'));
+  }
+  return rawHtmlCache.get(filePath);
+}
 
 function getDoc(filePath) {
   if (!parsedCache.has(filePath)) {
-    const html = fs.readFileSync(filePath, 'utf8');
-    parsedCache.set(filePath, parse(html));
+    parsedCache.set(filePath, parse(getRawHtml(filePath)));
   }
   return parsedCache.get(filePath);
 }
@@ -32,6 +39,12 @@ function getIds(filePath) {
     const ids = new Set();
     for (const el of doc.querySelectorAll('[id]')) {
       const id = el.getAttribute('id');
+      if (id) ids.add(id);
+    }
+    // Fallback scan for id="..." on raw HTML opening tags in case an unclosed tag in upstream docs truncates a subtree.
+    const rawHtml = getRawHtml(filePath);
+    for (const match of rawHtml.matchAll(/<[a-zA-Z][^>]*\bid=(?:"([^"]+)"|'([^']+)')/g)) {
+      const id = match[1] ?? match[2];
       if (id) ids.add(id);
     }
     idCache.set(filePath, ids);

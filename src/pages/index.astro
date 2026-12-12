@@ -79,14 +79,14 @@ const craftHighlights = [
     icon: 'printer',
     title: 'Universal label printing & visual designer',
     body: 'Design item, product, and location labels on a 3x3 anchor grid with live previews, then print exact-size labels via Browser Print / PDF, Brother QL, Zebra ZPL or ZSB, Rollo/Munbyn/TSPL, or CUPS/AirPrint with no companion print server. Tracking with existing UPC barcodes works with no printer at all.',
-    href: `${NAV.configuration}#printing`,
-    linkLabel: 'Supported printers & designer',
+    href: NAV.labelPrinting,
+    linkLabel: 'Explore label printing & printers',
   },
   {
     icon: 'bell',
     title: 'Home Assistant, daily push digests & API',
     body: 'Pair itemized with Home Assistant via the itemized-hass HACS integration (one-click /pair setup, live SSE updates, 4 sensors, expiration calendar, two-way shopping list, and 6 native Assist actions) or poll GET /api/summary directly. Receive native Web Push daily digests on iOS, Android, and desktop, and automate with Personal API Tokens for iOS Shortcuts and scripts.',
-    href: `${NAV.features}#home-assistant`,
+    href: NAV.homeAssistant,
     linkLabel: 'Explore Home Assistant & API',
   },
   {
@@ -153,9 +153,9 @@ const nextSteps = [
 ];
 ---
 <Base
-  title="itemized | Self-hosted household inventory to reduce food waste"
+  title="itemized | Self-hosted pantry & food expiration tracker"
   bareTitle
-  description="Self-hosted household inventory management on a mission to reduce food waste, with expiration tracking, the synced Shopping workspace, store and price tracking with Price History and unit pricing, optional AI receipt matching, OpenFoodFacts + LLM barcode scanning, universal label printing with a visual label designer, and Web Push daily digests in a single Go binary."
+  description="Self-hosted pantry, fridge, and freezer inventory with food expiry tracking, synced shopping list, barcode scanning, QR label printing, Docker & Home Assistant."
 >
   <JsonLd
     slot="head"
@@ -174,7 +174,7 @@ const nextSteps = [
         name: SITE.name,
         url: SITE.url,
         logo: `${SITE.url}/icon-192.png`,
-        sameAs: [SITE.appRepo],
+        sameAs: [SITE.appRepo, SITE.haAppRepo, SITE.haIntegrationRepo, SITE.unraidTemplate],
       },
       {
         '@type': 'SoftwareApplication',
@@ -183,20 +183,25 @@ const nextSteps = [
         applicationCategory: 'LifestyleApplication',
         operatingSystem: 'Web PWA, iOS, Android, Desktop (self-hosted server: Docker on linux/amd64 and linux/arm64, Unraid, Home Assistant OS/Supervised)',
         isAccessibleForFree: true,
+        license: 'https://www.gnu.org/licenses/agpl-3.0.html',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         author: { '@id': `${SITE.url}/#organization` },
+        codeRepository: SITE.appRepo,
         downloadUrl: SITE.appRepo,
         installUrl: `${SITE.url}${NAV.selfHost}`,
+        softwareHelp: new URL(NAV.docs, SITE.url).href,
+        screenshot: new URL('/docs/assets/inventory.png', SITE.url).href,
+        sameAs: [SITE.demo, SITE.appRepo],
         description: SITE.tagline,
         featureList: [
-          'Inventory and expiration tracking',
+          'Pantry, fridge, and freezer inventory and food expiration/expiry tracking',
           'Automatic shopping list',
           'Synced Shopping workspace with Stores and Put Away',
           'Store and price tracking with Price History and unit pricing',
           'Optional AI receipt matching',
           'Barcode and QR scanning',
           'Universal label printing and Visual Label Designer',
-          'Web Push daily digests, Home Assistant App and HACS integration (sensors, calendar, two-way shopping list, native actions, SSE live updates), and Personal API Tokens',
+          'Web Push daily digests, Home Assistant App/Add-on and HACS integration (4 sensors, expiration calendar, two-way shopping list, 6 native actions, SSE live updates), and Personal API Tokens',
           'SQLite FTS5 instant search and keyboard shortcuts',
           'Household accounts and OIDC SSO',
         ],
@@ -207,10 +212,10 @@ const nextSteps = [
   <section class="lp-hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="lp-hero-text">
-        <p class="kicker">Self-hosted household inventory</p>
-        <h1 id="hero-title">Know what is in your pantry, fridge, and freezer, and reduce food waste.</h1>
+        <p class="kicker">Self-hosted pantry &amp; food expiration tracker</p>
+        <h1 id="hero-title">Self-hosted pantry inventory, expiration tracker, and shopping list.</h1>
         <p class="lp-lede">
-          Itemized is a self-hosted home inventory system on a mission to reduce household food waste. Scan purchases, track storage locations and expiration dates, shop together in a synced Shopping workspace with Stores, follow Price History and unit pricing, optionally match a receipt photo, receive daily push digests, and design custom labels for thermal or browser PDF printers, all in a single Go binary.
+          Itemized tracks what is in your pantry, fridge, and freezer so food gets used before it expires. Scan groceries with OpenFoodFacts lookup, organize nested storage locations, shop together in a synced Shopping workspace, follow Price History and optional receipt matching, print QR labels to thermal or browser PDF printers, and integrate with Home Assistant, all in a single Go binary.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary btn-large" href={SITE.demo}>
@@ -221,6 +226,9 @@ const nextSteps = [
         </div>
         <p class="lp-note">
           No login required on the live demo. Sample household data resets automatically every hour.
+        </p>
+        <p class="lp-note">
+          Deploy with <a href={NAV.selfHost}>Docker &amp; Unraid</a> or <a href={NAV.homeAssistant}>Home Assistant</a> &middot; <a href={NAV.labelPrinting}>Barcode &amp; QR label printing</a> &middot; <a href={NAV.compareGrocy}>Compare itemized vs. Grocy</a> &middot; <a href={SITE.appRepo}>Open source (AGPL-3.0)</a>
         </p>
       </div>
 
@@ -312,7 +320,7 @@ const nextSteps = [
           <span>Explore price tracking</span>
           <Icon name="arrow-right" size={15} />
         </a>
-        <a class="btn btn-ghost" href={`${NAV.docs}use/inventory-and-expiration.html#price-history-and-unit-pricing`}>
+        <a class="btn btn-secondary" href={`${NAV.docs}use/inventory-and-expiration.html#price-history-and-unit-pricing`}>
           <span>Read the price tracking guide</span>
           <Icon name="arrow-right" size={15} />
         </a>
