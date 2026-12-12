@@ -26,7 +26,11 @@ export const NAV = {
   configuration: '/configuration/',
   install: '/install/',
   docs: '/docs/',
+  compare: '/compare/',
   compareGrocy: '/compare/grocy/',
+  compareHomebox: '/compare/homebox/',
+  compareKitchenowl: '/compare/kitchenowl/',
+  comparePantryCheckNoWaste: '/compare/pantry-check-nowaste/',
   homeAssistant: '/home-assistant/',
   labelPrinting: '/label-printing/',
   about: '/about/',
@@ -63,9 +67,18 @@ export const FOOTER_GROUPS: readonly { title: string; links: readonly { label: s
     ],
   },
   {
+    title: 'Compare',
+    links: [
+      { label: 'All comparisons', href: NAV.compare },
+      { label: 'itemized vs. Grocy', href: NAV.compareGrocy },
+      { label: 'itemized vs. Homebox', href: NAV.compareHomebox },
+      { label: 'itemized vs. KitchenOwl', href: NAV.compareKitchenowl },
+      { label: 'itemized vs. Pantry Check & NoWaste', href: NAV.comparePantryCheckNoWaste },
+    ],
+  },
+  {
     title: 'Project',
     links: [
-      { label: 'itemized vs. Grocy', href: NAV.compareGrocy },
       { label: 'About', href: NAV.about },
       { label: 'Security', href: NAV.security },
       { label: 'Privacy', href: NAV.privacy },

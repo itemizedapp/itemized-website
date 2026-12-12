@@ -1,0 +1,184 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import CompareSiblings from './CompareSiblings.astro';
+import { NAV, SITE } from '../lib/site';
+
+export interface ComparisonRow {
+  area: string;
+  values: readonly string[];
+}
+
+export interface ComparisonCard {
+  icon: string;
+  title: string;
+  body: string;
+}
+
+export interface CtaLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  breadcrumbName: string;
+  href: string;
+  h1: string;
+  lede: string;
+  tableTitle: string;
+  tableLede: string;
+  columns: readonly string[];
+  rows: readonly ComparisonRow[];
+  diffTitle: string;
+  diffLede: string;
+  keyDifferences: readonly ComparisonCard[];
+  chooseTitle: string;
+  chooseLede: string;
+  choices: readonly ComparisonCard[];
+  ctaLinks?: readonly CtaLink[];
+}
+
+const {
+  title,
+  description,
+  breadcrumbName,
+  href,
+  h1,
+  lede,
+  tableTitle,
+  tableLede,
+  columns,
+  rows,
+  diffTitle,
+  diffLede,
+  keyDifferences,
+  chooseTitle,
+  chooseLede,
+  choices,
+  ctaLinks = [
+    { label: 'Self-Host Guide', href: NAV.selfHost },
+    { label: 'Home Assistant Guide', href: NAV.homeAssistant },
+    { label: 'Label Printing', href: NAV.labelPrinting },
+  ],
+} = Astro.props;
+
+const tableClass = columns.length >= 3 ? 'stack-table compare-table-4' : 'stack-table compare-table';
+const choicesGridClass = choices.length === 3 ? 'grid-3' : 'grid-2';
+---
+<Base
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: 'Home', href: NAV.home },
+    { name: 'Compare', href: NAV.compare },
+    { name: breadcrumbName, href },
+  ]}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Comparison</p>
+      <h1>{h1}</h1>
+      <p class="lede">{lede}</p>
+      <nav class="jump-nav" aria-label="Comparison sections">
+        <a href="#comparison-table">Comparison table</a>
+        <a href="#key-differences">Key differences</a>
+        <a href="#which-to-choose">Which to choose</a>
+        <a href="#more-comparisons">More comparisons</a>
+        <a href="#try-it">Try it yourself</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section" id="comparison-table" aria-labelledby="table-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Side by side</p>
+        <h2 id="table-title">{tableTitle}</h2>
+        <p class="lede">{tableLede}</p>
+      </div>
+      <div class="table-wrap">
+        <table class={tableClass}>
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              {columns.map((col) => (
+                <th scope="col">{col}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <td class="row-head"><strong>{row.area}</strong></td>
+                {row.values.map((val, idx) => (
+                  <td data-label={columns[idx]}>{val}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="key-differences" aria-labelledby="diff-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Where itemized differs</p>
+        <h2 id="diff-title">{diffTitle}</h2>
+        <p class="lede">{diffLede}</p>
+      </div>
+      <div class="grid-2">
+        {keyDifferences.map((item) => (
+          <article class="card">
+            <div class="card-icon"><Icon name={item.icon} size={20} /></div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="which-to-choose" aria-labelledby="choose-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Honest fit</p>
+        <h2 id="choose-title">{chooseTitle}</h2>
+        <p class="lede">{chooseLede}</p>
+      </div>
+      <div class={choicesGridClass}>
+        {choices.map((choice) => (
+          <article class="card">
+            <div class="card-icon"><Icon name={choice.icon} size={20} /></div>
+            <h3>{choice.title}</h3>
+            <p>{choice.body}</p>
+          </article>
+        ))}
+      </div>
+      <slot name="after-choices" />
+    </div>
+  </section>
+
+  <CompareSiblings currentHref={href} alt={true} />
+
+  <section class="section" id="try-it" aria-labelledby="try-title">
+    <div class="wrap narrow">
+      <h2 id="try-title">Try itemized in 30 seconds or deploy with Docker</h2>
+      <p class="lede">
+        Explore the hourly-resetting live demo with no sign-up, spin up a single Go + SQLite container, or install directly inside Home Assistant.
+      </p>
+      <div class="cta-row" style="margin-top: 1.5rem;">
+        <a class="btn btn-primary btn-large" href={SITE.demo}>
+          <span>Try Live Demo</span>
+          <Icon name="arrow-right" size={18} />
+        </a>
+        {ctaLinks.map((link) => (
+          <a class="btn btn-secondary btn-large" href={link.href}>{link.label}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

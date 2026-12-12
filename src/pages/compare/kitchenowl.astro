@@ -1,0 +1,110 @@
+---
+import ComparisonPage from '../../components/ComparisonPage.astro';
+import { NAV } from '../../lib/site';
+
+const rows = [
+  {
+    area: 'Primary focus & scope',
+    values: [
+      'Pantry, fridge, and freezer inventory, food expiration tracking, synced shopping, Price History, and built-in QR label printing.',
+      'Smart grocery lists, recipe management, weekly meal planning, and shared household expense tracking.',
+    ],
+  },
+  {
+    area: 'Pantry & expiration tracking',
+    values: [
+      'Per-item best-by/use-by dates, open and freeze shelf-life rules, due-soon views, daily Web Push digests, and a Home Assistant expiry calendar.',
+      'Basic pantry awareness tied to recipes and shopping lists without granular per-item expiration lifecycles.',
+    ],
+  },
+  {
+    area: 'Storage locations & categories',
+    values: [
+      'Nested locations (such as Kitchen -> Refrigerator -> Crisper Drawer) and categories with an optional starter taxonomy.',
+      'Grocery categories and adaptive in-store list ordering designed around shopping trips.',
+    ],
+  },
+  {
+    area: 'Product onboarding & barcodes',
+    values: [
+      'Scan retail UPC/EAN barcodes with a phone camera or USB/Bluetooth scanner for OpenFoodFacts lookup and optional AI standardization and merging.',
+      'Manual item entry and importing ingredients straight from saved recipes onto your shopping list.',
+    ],
+  },
+  {
+    area: 'Client apps & offline use',
+    values: [
+      'Installable mobile and desktop PWA served directly by the Go binary with no app store review or separate mobile client build.',
+      'Native Flutter apps for Android, iOS, and desktop plus a web interface with partial offline support.',
+    ],
+  },
+  {
+    area: 'Barcode & QR label printing',
+    values: [
+      'Built-in 3x3 Visual Label Designer, native-camera QR Quick Actions (/go/i/:id, /go/p/:id, /go/l/:id), and 6 native LAN thermal/CUPS/PDF drivers.',
+      'No built-in thermal or QR label printing pipeline.',
+    ],
+  },
+  {
+    area: 'Home Assistant & stack',
+    values: [
+      'First-party Home Assistant App / Add-on + itemized-hass HACS SSE integration (4 sensors, expiry calendar, 2-way todo, 6 actions) in Go + SQLite (AGPL-3.0).',
+      'Community Home Assistant shopping-list integration on a Python (Flask) backend with Flutter clients (AGPL-3.0).',
+    ],
+  },
+] as const;
+
+const keyDifferences = [
+  {
+    icon: 'bell',
+    title: 'Per-item expiry, opening, and freezing rules',
+    body: 'Track individual cartons, cans, and freezer bags with exact expiration dates, automatic adjustments when opened or frozen, and daily Web Push or Home Assistant alerts before food spoils.',
+  },
+  {
+    icon: 'package',
+    title: 'Nested physical storage & retail barcodes',
+    body: 'Organize exact shelves and freezers with nested locations, scan UPC/EAN barcodes via OpenFoodFacts, and follow Price History with normalized unit prices across stores.',
+  },
+  {
+    icon: 'printer',
+    title: 'Built-in QR Quick Actions & label printing',
+    body: 'Print date and QR labels at Put Away to Zebra ZPL, Zebra ZSB, Brother QL, TSPL, CUPS/AirPrint, or browser PDF, then scan with a phone camera to consume or open in one tap.',
+  },
+  {
+    icon: 'home',
+    title: 'First-party Home Assistant App & HACS depth',
+    body: 'Run itemized inside Home Assistant via Ingress with auto-login, live SSE sensors, an expiration calendar, two-way todo sync, and 6 native Assist actions.',
+  },
+] as const;
+
+const choices = [
+  {
+    icon: 'shopping-cart',
+    title: 'Choose KitchenOwl if...',
+    body: 'Your household wants recipe management, weekly meal planning, ingredient-to-list imports, shared expense splitting between roommates or family, and native Flutter mobile apps.',
+  },
+  {
+    icon: 'package',
+    title: 'Choose itemized if...',
+    body: 'Your priority is knowing exactly what food is in your pantry, fridge, and freezer and when it expires, onboarding groceries by retail barcode, printing QR labels, and integrating deeply with Home Assistant.',
+  },
+] as const;
+---
+<ComparisonPage
+  title="itemized vs. KitchenOwl: Pantry Expiry vs. Recipe Planner"
+  description="Fair comparison of itemized vs. KitchenOwl: pantry and food expiry tracking, barcode scanning, QR labels, and HA sync vs. recipes, meal plans, and expenses."
+  breadcrumbName="itemized vs. KitchenOwl"
+  href={NAV.compareKitchenowl}
+  h1="itemized vs. KitchenOwl: pantry expiry tracking vs. meal planning"
+  lede="KitchenOwl is an open-source smart grocery list, recipe manager, and household expense tracker with native Flutter apps. Itemized focuses on per-item pantry, fridge, and freezer inventory, expiration tracking, barcode scanning, QR label printing, and Home Assistant integration."
+  tableTitle="How itemized and KitchenOwl compare"
+  tableLede="Both projects are self-hosted and AGPL-3.0 licensed, but one is built around recipes and meal prep while the other is built around stock and expiration lifecycles."
+  columns={['itemized', 'KitchenOwl']}
+  rows={rows}
+  diffTitle="Built for stock visibility and waste reduction"
+  diffLede="KitchenOwl starts from what you plan to cook and split; itemized starts from what is already sitting in your kitchen and needs to be used in time."
+  keyDifferences={keyDifferences}
+  chooseTitle="Choosing between KitchenOwl and itemized"
+  chooseLede="Pick the workflow that matches what your kitchen struggles with most: meal planning and expenses, or tracking stocked food before it expires."
+  choices={choices}
+/>

@@ -1,0 +1,119 @@
+---
+import ComparisonPage from '../../components/ComparisonPage.astro';
+import { NAV } from '../../lib/site';
+
+const rows = [
+  {
+    area: 'Hosting & data ownership',
+    values: [
+      'Self-hosted Go binary with a single local SQLite file (/data/itemized.db); no cloud account or third-party server.',
+      'Cloud-synced mobile app backed by Pantry Check hosted servers.',
+      'Cloud-synced mobile and web app backed by NoWaste hosted servers.',
+    ],
+  },
+  {
+    area: 'Pricing & limits',
+    values: [
+      'Free and open source (AGPL-3.0) with unlimited items, locations, stores, and household members.',
+      'Ad-free free tier with an item cap (200 items), plus non-auto-renewing paid tiers for larger inventories.',
+      'Ad-free starter tier for a first location with active list limits, plus paid Pro subscription or one-time upgrade for unlimited items and full sharing.',
+    ],
+  },
+  {
+    area: 'Household sharing & auth',
+    values: [
+      'Separate Admin and Member accounts with local passwords, OIDC SSO (Authentik, Authelia, Keycloak), or Home Assistant Ingress login.',
+      'Real-time device sync by signing household devices into a shared account.',
+      'Per-user household invites across iOS, Android, and web (expanded sharing requires Pro).',
+    ],
+  },
+  {
+    area: 'Storage & expiration tracking',
+    values: [
+      'Nested locations and categories, per-item expiry dates, open and freeze shelf-life rules, and daily Web Push digests.',
+      'Custom storage areas and automatic best-by expiration reminders.',
+      'Individual item tracking, multiple locations (such as home or cabin), visual expiry calendar, waste statistics, and meal suggestions.',
+    ],
+  },
+  {
+    area: 'Scanning, shopping & receipts',
+    values: [
+      'Phone camera PWA and USB/Bluetooth scanners, OpenFoodFacts + optional BYO AI, synced Shopping workspace with aisle Stores, Price History, and optional Beta receipt matching.',
+      'Fast cloud barcode scanner with photo fallback and auto-built shopping lists with running totals.',
+      'Barcode, photo, and receipt scanning alongside shopping lists and recipe ideas.',
+    ],
+  },
+  {
+    area: 'Label printing & Home Assistant',
+    values: [
+      'Built-in QR Quick Actions, 3x3 Visual Label Designer, 6 native LAN thermal/CUPS/PDF drivers, plus first-party Home Assistant App and HACS SSE integration.',
+      'No LAN thermal QR label printing or Home Assistant integration.',
+      'No LAN thermal QR label printing or Home Assistant integration.',
+    ],
+  },
+] as const;
+
+const keyDifferences = [
+  {
+    icon: 'lock',
+    title: 'Zero cloud accounts, subscriptions, or item caps',
+    body: 'Your pantry history, stores, and Price History stay inside a single SQLite file you control. Track as many items, freezers, and family members as you want under AGPL-3.0.',
+  },
+  {
+    icon: 'server',
+    title: 'Multi-user household roles & OIDC SSO',
+    body: 'Give every household member their own login with Admin or Member permissions, or connect Authentik, Authelia, Pocket ID, or Keycloak via OIDC with PKCE.',
+  },
+  {
+    icon: 'printer',
+    title: 'Hardware scanners & 6 native QR label printers',
+    body: 'Pair a USB or Bluetooth barcode scanner on a kitchen tablet and print QR Quick Action labels directly to Zebra ZPL, Zebra ZSB, Brother QL, TSPL, CUPS/AirPrint, or browser PDF.',
+  },
+  {
+    icon: 'home',
+    title: 'First-party Home Assistant App & HACS sync',
+    body: 'Turn expiring food into dashboard cards, calendars, two-way todo lists, and Assist voice actions with live SSE updates instead of keeping data locked inside a standalone phone app.',
+  },
+] as const;
+
+const choices = [
+  {
+    icon: 'smartphone',
+    title: 'Choose Pantry Check if...',
+    body: 'You want an ad-free, fast barcode mobile app with zero server setup, a generous free item allowance for a smaller household, and simple shared-account sync.',
+  },
+  {
+    icon: 'users',
+    title: 'Choose NoWaste if...',
+    body: 'You want a polished cloud mobile and web app with per-user family invites, multi-location support, waste analytics, and recipe suggestions without running your own server.',
+  },
+  {
+    icon: 'package',
+    title: 'Choose itemized if...',
+    body: 'You want full self-hosted SQLite data ownership with no subscriptions or item limits, nested storage hierarchies, USB barcode scanners, built-in QR label printing, and first-party Home Assistant integration.',
+  },
+] as const;
+---
+<ComparisonPage
+  title="itemized vs. Pantry Check & NoWaste: Self-Hosted Alternative"
+  description="Compare itemized with Pantry Check and NoWaste: self-hosted SQLite data ownership, zero item caps or subscriptions, QR labels, and HA vs. cloud mobile apps."
+  breadcrumbName="itemized vs. Pantry Check & NoWaste"
+  href={NAV.comparePantryCheckNoWaste}
+  h1="itemized vs. Pantry Check & NoWaste: self-hosted control vs. cloud apps"
+  lede="Pantry Check and NoWaste are well-known mobile apps focused squarely on food inventory and reducing waste. Itemized covers the same core pantry problem for people who want self-hosted SQLite ownership, zero subscriptions or item caps, QR label printing, and Home Assistant integration."
+  tableTitle="How itemized, Pantry Check, and NoWaste compare"
+  tableLede="All three tools focus on tracking food before it expires. The biggest differences are where your data lives, tier limits, hardware support, and smart-home integration."
+  columns={['itemized', 'Pantry Check', 'NoWaste']}
+  rows={rows}
+  diffTitle="What self-hosting unlocks beyond a phone app"
+  diffLede="If you already run Docker, Unraid, or Home Assistant at home, itemized turns pantry tracking into an open, local household system with no vendor lock-in."
+  keyDifferences={keyDifferences}
+  chooseTitle="Choosing between Pantry Check, NoWaste, and itemized"
+  chooseLede="Pick the option that fits your preference for zero-setup cloud convenience vs. owning your data and hardware workflow at home."
+  choices={choices}
+  ctaLinks={[
+    { label: 'Self-Host Guide', href: NAV.selfHost },
+    { label: 'Install as PWA', href: NAV.install },
+    { label: 'Home Assistant Guide', href: NAV.homeAssistant },
+  ]}
+/>

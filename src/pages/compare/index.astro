@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { COMPARISONS } from '../../lib/comparisons';
+import { NAV, SITE } from '../../lib/site';
+---
+<Base
+  title="Compare itemized vs. Grocy, Homebox, KitchenOwl & Pantry Apps"
+  description="Honest side-by-side comparisons of itemized vs. Grocy, Homebox, KitchenOwl, Pantry Check, and NoWaste for pantry, expiry, and home inventory."
+  breadcrumbs={[
+    { name: 'Home', href: NAV.home },
+    { name: 'Compare', href: NAV.compare },
+  ]}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Comparisons</p>
+      <h1>Compare itemized against pantry and inventory alternatives</h1>
+      <p class="lede">
+        Every tool in this space optimizes for a different workflow: full household ERP, durable asset tracking, meal planning, or cloud mobile convenience. Here is how itemized stacks up honestly against each one.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" id="comparisons" aria-labelledby="comparisons-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Guides</p>
+        <h2 id="comparisons-title">Pick the comparison that fits what you are evaluating</h2>
+        <p class="lede">
+          Each guide compares scope, storage hierarchies, onboarding friction, shopping workflows, label printing, Home Assistant support, and hosting tradeoffs.
+        </p>
+      </div>
+      <div class="grid-2">
+        {COMPARISONS.map((item) => (
+          <article class="card">
+            <div class="card-icon"><Icon name={item.icon} size={20} /></div>
+            <p class="kicker">{item.focusTag}</p>
+            <h3>{item.label}</h3>
+            <p>{item.summary}</p>
+            <a class="card-link" href={item.href}>
+              <span>Compare {item.label}</span>
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="try-it" aria-labelledby="try-title">
+    <div class="wrap narrow">
+      <h2 id="try-title">Try itemized in 30 seconds or deploy with Docker</h2>
+      <p class="lede">
+        Explore the hourly-resetting live demo with no sign-up, spin up a single Go + SQLite container, or install directly inside Home Assistant.
+      </p>
+      <div class="cta-row" style="margin-top: 1.5rem;">
+        <a class="btn btn-primary btn-large" href={SITE.demo}>
+          <span>Try Live Demo</span>
+          <Icon name="arrow-right" size={18} />
+        </a>
+        <a class="btn btn-secondary btn-large" href={NAV.selfHost}>Self-Host Guide</a>
+        <a class="btn btn-secondary btn-large" href={NAV.homeAssistant}>Home Assistant Guide</a>
+        <a class="btn btn-secondary btn-large" href={NAV.labelPrinting}>Label Printing</a>
+      </div>
+    </div>
+  </section>
+</Base>
