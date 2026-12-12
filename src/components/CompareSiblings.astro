@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { COMPARISONS } from '../lib/comparisons';
+import { NAV } from '../lib/site';
+
+interface Props {
+  currentHref: string;
+  alt?: boolean;
+}
+
+const { currentHref, alt = true } = Astro.props;
+const siblings = COMPARISONS.filter((item) => item.href !== currentHref);
+---
+<section class={alt ? 'section section-alt' : 'section'} id="more-comparisons" aria-labelledby="more-comparisons-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">More comparisons</p>
+      <h2 id="more-comparisons-title">Compare itemized with other tools</h2>
+      <p class="lede">
+        Evaluating another pantry or home inventory workflow? Browse the other side-by-side guides or view <a href={NAV.compare}>all comparisons</a>.
+      </p>
+    </div>
+    <div class="grid-3">
+      {siblings.map((item) => (
+        <article class="card">
+          <div class="card-icon"><Icon name={item.icon} size={20} /></div>
+          <h3>{item.label}</h3>
+          <p>{item.summary}</p>
+          <a class="card-link" href={item.href}>
+            <span>Read comparison</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

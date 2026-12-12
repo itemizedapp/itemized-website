@@ -576,6 +576,16 @@ tbody tr:last-child td { border-bottom: 0; }
   .compare-table th:not(:first-child),
   .compare-table td[data-label] { width: 39%; }
 }
+@media (min-width: 900px) {
+  .compare-table-4 th:first-child,
+  .compare-table-4 td.row-head { width: 16%; }
+  .compare-table-4 th:nth-child(2),
+  .compare-table-4 td:nth-child(2) { width: 30%; }
+  .compare-table-4 th:nth-child(3),
+  .compare-table-4 td:nth-child(3),
+  .compare-table-4 th:nth-child(4),
+  .compare-table-4 td:nth-child(4) { width: 27%; }
+}
 @media (max-width: 767px) {
   .stack-table thead {
     position: absolute;
@@ -624,6 +634,57 @@ tbody tr:last-child td { border-bottom: 0; }
     margin-bottom: 0.25rem;
   }
   .stack-table code {
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  .compare-table-4 thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
+  .compare-table-4,
+  .compare-table-4 tbody,
+  .compare-table-4 tr,
+  .compare-table-4 td {
+    display: block;
+    width: 100%;
+  }
+  .compare-table-4 tbody tr {
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .compare-table-4 tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .compare-table-4 td.row-head {
+    background: var(--sunken);
+    color: var(--strong);
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table-4 td[data-label] {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table-4 tbody tr td:last-child {
+    border-bottom: 0;
+  }
+  .compare-table-4 td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    color: var(--accent-text);
+    margin-bottom: 0.25rem;
+  }
+  .compare-table-4 code {
     overflow-wrap: anywhere;
   }
 }
@@ -716,9 +777,14 @@ tbody tr:last-child td { border-bottom: 0; }
 .footer-fold ul { margin-top: 0.65rem; }
 
 @media (min-width: 768px) {
-  .footer-top { grid-template-columns: 1.6fr repeat(3, 1fr); }
+  .footer-top { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; }
   .footer-group { display: block; }
   .footer-fold { display: none; }
+}
+@media (min-width: 960px) {
+  .footer-top { grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr)); }
+  .footer-brand { grid-column: auto; }
 }
 
 .footer-community {

@@ -18,7 +18,7 @@ The website SHALL present a calm, flat, high-contrast editorial visual design wi
 - **THEN** decorative transitions and animations are suppressed or kept static
 
 ### Requirement: Responsive header and footer chrome
-Every page SHALL render a consistent top header and site footer with keyboard-accessible navigation that works without JavaScript, keeping primary top navigation compact while exposing the dedicated landing pages in the 3-column footer.
+Every page SHALL render a consistent top header and site footer with keyboard-accessible navigation that works without JavaScript, keeping primary top navigation compact while exposing the dedicated landing and comparison pages in the 4-column footer.
 
 #### Scenario: Desktop header navigation
 - **WHEN** a visitor views the site on a desktop viewport
@@ -29,8 +29,8 @@ Every page SHALL render a consistent top header and site footer with keyboard-ac
 - **THEN** the mobile menu opens and closes using native HTML `<details>`/`<summary>` disclosure controls and exposes all primary navigation links and CTAs
 
 #### Scenario: Footer structure
-- **WHEN** a visitor scrolls to the footer on any page
-- **THEN** the footer displays the itemized pantry and food-expiration brand summary (`SITE.tagline`), three grouped navigation columns (`Product` including `Features`, `Label printing`, `Home Assistant`, `Live demo`, `Install as PWA`; `Setup` including `Documentation`, `Self-host quick start`, `Configuration reference`, `HTTPS reverse proxy`; and `Project` including `itemized vs. Grocy`, `About`, `Security`, `Privacy`), a quiet community/source row (GitHub repository, Releases, Issues, Live Demo), and a copyright/privacy note referencing Go + SQLite pantry and food expiry inventory
+- **WHEN** a visitor scrolls to the footer on any page across mobile (320px), tablet (768px), and desktop (1280px) viewports
+- **THEN** the footer displays the itemized pantry and food-expiration brand summary (`SITE.tagline`), four grouped navigation columns (`Product` including `Features`, `Label printing`, `Home Assistant`, `Live demo`, `Install as PWA`; `Setup` including `Documentation`, `Self-host quick start`, `Configuration reference`, `HTTPS reverse proxy`; `Compare` including `All comparisons`, `itemized vs. Grocy`, `itemized vs. Homebox`, `itemized vs. KitchenOwl`, `itemized vs. Pantry Check & NoWaste`; and `Project` including `About`, `Security`, `Privacy`), a quiet community/source row (GitHub repository, Releases, Issues, Live Demo), and a copyright/privacy note referencing Go + SQLite pantry and food expiry inventory, laying out cleanly with zero horizontal overflow at every breakpoint
 
 ### Requirement: Accessibility and semantic structure
 Every page SHALL provide a skip-to-content link, a single `<main id="main">` landmark, proper heading hierarchy starting with a single `<h1>`, visible `:focus-visible` outlines, and descriptive `alt` text for meaningful images.
@@ -52,7 +52,7 @@ Every public page SHALL emit canonical URLs, unique `<title>` and concise `<meta
 
 #### Scenario: Complete sitemap coverage
 - **WHEN** a crawler fetches `/sitemap-index.xml` and `/sitemap-0.xml`
-- **THEN** the sitemap lists every non-404 marketing route (`/`, `/features/`, `/self-host/`, `/configuration/`, `/install/`, `/about/`, `/security/`, `/privacy/`, `/compare/grocy/`, `/home-assistant/`, `/label-printing/`) and every static HTML page under `/docs/` using its canonical URL
+- **THEN** the sitemap lists every non-404 marketing route (`/`, `/features/`, `/self-host/`, `/configuration/`, `/install/`, `/about/`, `/security/`, `/privacy/`, `/compare/`, `/compare/grocy/`, `/compare/homebox/`, `/compare/kitchenowl/`, `/compare/pantry-check-nowaste/`, `/home-assistant/`, `/label-printing/`) and every static HTML page under `/docs/` using its canonical URL
 
 #### Scenario: Unknown route
 - **WHEN** a visitor requests a non-existent path
@@ -95,8 +95,12 @@ Secondary action buttons inside page `.cta-row` containers SHALL use bordered `.
 - **THEN** all non-primary buttons render with uniform `.btn-secondary` surface fill and border rather than transparent `.btn-ghost` styling
 
 ### Requirement: Responsive data tables on mobile
-Data tables across marketing pages (`/compare/grocy/` and `/configuration/`) SHALL render as multi-column tables at tablet and desktop widths (`>= 768px`) and stack each row into full-width labeled blocks on mobile viewports (`< 768px`) so text never squeezes into narrow columns or clips horizontally.
+Data tables across marketing pages (`/compare/grocy/`, `/compare/homebox/`, `/compare/kitchenowl/`, `/compare/pantry-check-nowaste/`, and `/configuration/`) SHALL render as multi-column tables at wider viewports (`>= 768px` for 3- and 4-column tables except 4-column comparison tables, which switch at `>= 900px`) and stack each row into full-width labeled blocks below that breakpoint so text never squeezes into narrow columns or clips horizontally.
 
 #### Scenario: Viewing marketing data tables on mobile and desktop
-- **WHEN** a visitor views a data table on `/compare/grocy/` or `/configuration/` below `768px` vs. at `>= 768px`
+- **WHEN** a visitor views a data table on `/compare/grocy/`, `/compare/homebox/`, `/compare/kitchenowl/`, or `/configuration/` below `768px` vs. at `>= 768px`
 - **THEN** below `768px` each row displays a full-width shaded row header followed by full-width labeled cells (`data-label`) with zero horizontal overflow, and at `>= 768px` the standard multi-column table layout renders cleanly
+
+#### Scenario: Viewing 4-column comparison tables across breakpoints
+- **WHEN** a visitor views the 4-column comparison table on `/compare/pantry-check-nowaste/` below `900px` (including 320px phone and 768px tablet) vs. at `>= 900px`
+- **THEN** below `900px` each row stacks cleanly into a full-width shaded row header followed by full-width labeled cells (`data-label`) with zero horizontal overflow, and at `>= 900px` the table renders all 4 columns side by side

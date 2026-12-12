@@ -1,0 +1,121 @@
+---
+import ComparisonPage from '../../components/ComparisonPage.astro';
+import { NAV } from '../../lib/site';
+
+const rows = [
+  {
+    area: 'Primary focus & scope',
+    values: [
+      'Perishable pantry, fridge, and freezer inventory, food expiration tracking, synced shopping, Price History, and QR label printing.',
+      'Durable household assets, tools, electronics, storage bins, warranties, manuals, purchase records, and BOM/insurance exports.',
+    ],
+  },
+  {
+    area: 'Storage locations & organization',
+    values: [
+      'Nested locations (such as Kitchen -> Refrigerator -> Crisper Drawer) and categories with an optional starter taxonomy.',
+      'Hierarchical physical locations (such as House -> Basement -> Shelf -> Box #2), flexible labels/tags, and multi-collection support.',
+    ],
+  },
+  {
+    area: 'Expiration, opening & freezing',
+    values: [
+      'First-class best-by/use-by dates, open and freeze shelf-life rules, due-soon views, daily Web Push digests, and one-tap Quick Consume.',
+      'Maintenance and warranty date tracking suited to durable gear rather than perishable food consumption or freeze/thaw lifecycles.',
+    ],
+  },
+  {
+    area: 'Product onboarding & barcodes',
+    values: [
+      'Scan retail UPC/EAN barcodes via camera PWA or USB/Bluetooth scanner with OpenFoodFacts lookup and optional Anthropic, OpenAI, Gemini, or local Ollama standardization.',
+      'Manual item creation, reusable item templates, custom fields, file attachments (manuals/receipts), and CSV import/export.',
+    ],
+  },
+  {
+    area: 'Shopping & put-away workflow',
+    values: [
+      'Real-time synced Shopping workspace with aisle-ordered Stores, In Cart staging, Finish & Print batch labels, Put Away placement, Price History, and optional Beta receipt matching.',
+      'No built-in grocery shopping list, store aisle ordering, or post-checkout put-away workflow.',
+    ],
+  },
+  {
+    area: 'Barcode & QR label printing',
+    values: [
+      'Server-side QR Quick Action labels (/go/i/:id, /go/p/:id, /go/l/:id), 3x3 Visual Label Designer, and 6 native drivers (Zebra ZPL/ZSB, Brother QL, TSPL, CUPS/AirPrint, Browser PDF).',
+      'Built-in QR code label generator for sticking lookup labels onto storage bins, boxes, and hardware.',
+    ],
+  },
+  {
+    area: 'Home Assistant & stack',
+    values: [
+      'First-party Home Assistant App / Add-on and itemized-hass HACS SSE integration (4 sensors, expiry calendar, two-way todo, 6 actions) in a single Go + SQLite WAL binary.',
+      'Community Home Assistant integration on a lightweight Go binary supporting SQLite or PostgreSQL, with OIDC SSO support.',
+    ],
+  },
+] as const;
+
+const keyDifferences = [
+  {
+    icon: 'bell',
+    title: 'Perishable lifecycles instead of asset records',
+    body: 'Groceries move fast: milk opens and expires sooner, meat goes into the freezer, and snacks get consumed one tap at a time. Itemized models opening, freezing, rolling averages, and daily due-soon digests directly.',
+  },
+  {
+    icon: 'scan-barcode',
+    title: 'Retail UPC/EAN grocery onboarding',
+    body: 'Scan everyday food barcodes with a phone camera or USB scanner to pull product details from OpenFoodFacts and optionally clean up messy names with an LLM, rather than filling out asset forms.',
+  },
+  {
+    icon: 'shopping-cart',
+    title: 'Aisle-to-Put-Away Shopping workspace',
+    body: 'Itemized connects low stock directly to a synced Shopping workspace with aisle-sorted Stores, unit Price History, In Cart staging, batch QR printing, and Put Away placement.',
+  },
+  {
+    icon: 'printer',
+    title: 'Six native thermal & PDF label drivers',
+    body: 'Design custom item, product, and location QR labels on a 3x3 Visual Label Designer grid and print over LAN to Zebra ZPL, Zebra ZSB, Brother QL, TSPL, CUPS/AirPrint, or browser PDF.',
+  },
+] as const;
+
+const choices = [
+  {
+    icon: 'home',
+    title: 'Choose Homebox if...',
+    body: 'You want to catalog durable possessions you keep for years: tools, electronics, storage totes in the garage, serial numbers, warranties, manuals, and home-insurance documentation.',
+  },
+  {
+    icon: 'package',
+    title: 'Choose itemized if...',
+    body: 'You want to track perishable pantry, fridge, and freezer food before it expires, scan groceries with OpenFoodFacts, coordinate household shopping trips, print QR food labels, and automate alerts in Home Assistant.',
+  },
+] as const;
+---
+<ComparisonPage
+  title="itemized vs. Homebox: Pantry vs. Home Asset Inventory"
+  description="Fair comparison of itemized vs. Homebox: perishable pantry and food expiry tracking vs. durable home assets, bins, warranties, and why many run both."
+  breadcrumbName="itemized vs. Homebox"
+  href={NAV.compareHomebox}
+  h1="itemized vs. Homebox: perishable groceries vs. durable home assets"
+  lede="Homebox and itemized share a fast, lightweight Go + SQLite design, but they solve different halves of household organization. Homebox tracks durable belongings, bins, and warranties; itemized tracks food, expiration dates, and grocery shopping."
+  tableTitle="How itemized and Homebox compare"
+  tableLede="Because both tools focus on clean, self-hosted simplicity without heavy setup, comparing them comes down to consumable food workflows vs. long-lived asset records."
+  columns={['itemized', 'Homebox']}
+  rows={rows}
+  diffTitle="Built for high-turnover food rather than long-term possessions"
+  diffLede="Homebox optimizes for cataloging items you own for years. Itemized optimizes for items you buy, open, freeze, eat, and restock every week."
+  keyDifferences={keyDifferences}
+  chooseTitle="Choosing between Homebox and itemized"
+  chooseLede="Decide based on whether your priority is durable home inventory, perishable groceries, or running both."
+  choices={choices}
+  ctaLinks={[
+    { label: 'Self-Host Guide', href: NAV.selfHost },
+    { label: 'Label Printing', href: NAV.labelPrinting },
+    { label: 'Home Assistant Guide', href: NAV.homeAssistant },
+  ]}
+>
+  <div slot="after-choices" class="callout" style="margin-top: 1.75rem;">
+    <p>
+      <strong>Or run both side by side:</strong> Many self-hosters keep Homebox for garage bins, tools, electronics, manuals, and warranties, while running itemized for the kitchen pantry, fridge, freezer, and grocery list. Both run cleanly in lightweight Go + SQLite containers.
+    </p>
+  </div>
+</ComparisonPage>
