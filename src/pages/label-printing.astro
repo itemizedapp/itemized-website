@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Screenshot from '../components/Screenshot.astro';
 import { PRINTER_PROTOCOLS } from '../lib/config';
 import { NAV, SITE } from '../lib/site';
 
@@ -65,13 +66,11 @@ const scanningModes = [
         ))}
       </div>
       <figure class="shot-stage">
-        <img
+        <Screenshot
           src="/docs/assets/scanner.png"
           alt="itemized Scan workflow supporting mobile camera and USB/Bluetooth barcode scanning for Purchase, Consume, Open, Transfer, and Audit"
-          width="2560"
-          height="1600"
-          loading="lazy"
-          decoding="async"
+          width={2560}
+          height={1600}
         />
         <figcaption>
           Unified Scan workflow for phone cameras and USB/Bluetooth barcode scanners, plus native-camera QR Quick Actions.
@@ -143,13 +142,11 @@ const scanningModes = [
         </ul>
       </div>
       <figure class="shot-stage">
-        <img
+        <Screenshot
           src="/docs/assets/settings-printers.png"
           alt="itemized Label Printing configuration and Visual Label Designer showing the 3x3 anchor grid and live size preview"
-          width="2560"
-          height="1600"
-          loading="lazy"
-          decoding="async"
+          width={2560}
+          height={1600}
         />
         <figcaption>
           Printer profiles and the Visual Label Designer with a 3x3 anchor grid and live label preview.

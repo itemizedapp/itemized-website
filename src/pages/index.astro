@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import JsonLd from '../components/JsonLd.astro';
+import Screenshot from '../components/Screenshot.astro';
 import { NAV, SITE } from '../lib/site';
 
 const workflowSteps = [
@@ -234,14 +235,13 @@ const nextSteps = [
 
       <div class="lp-stage">
         <figure>
-          <img
+          <Screenshot
             src="/docs/assets/inventory.png"
             alt="itemized web application showing household inventory stock levels, nested storage locations, categories, and expiration status"
-            width="2560"
-            height="1600"
+            width={2560}
+            height={1600}
             loading="eager"
             fetchpriority="high"
-            decoding="async"
           />
           <figcaption>
             Inventory overview with nested locations, stock counts, due-soon indicators, and instant typo-tolerant search.

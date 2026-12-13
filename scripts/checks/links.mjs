@@ -74,7 +74,43 @@ function resolveTarget(rawHref, fromFile) {
   return { targetFile: null, hash };
 }
 
+function isExternalUrl(val) {
+  return (
+    val.startsWith('http://') ||
+    val.startsWith('https://') ||
+    val.startsWith('mailto:') ||
+    val.startsWith('tel:') ||
+    val.startsWith('data:')
+  );
+}
+
+function parseSrcsetUrls(srcset) {
+  if (srcset.trim().startsWith('data:')) {
+    return [];
+  }
+  return srcset
+    .split(',')
+    .map((entry) => entry.trim().split(/\s+/)[0])
+    .filter(Boolean);
+}
+
 const errors = [];
+
+function checkReference(rel, file, attr, val) {
+  if (!val || isExternalUrl(val)) return;
+
+  const { targetFile, hash } = resolveTarget(val, file);
+  if (!targetFile) {
+    errors.push(`${rel}: broken ${attr}="${val}"`);
+    return;
+  }
+  if (hash && targetFile.endsWith('.html')) {
+    const ids = getIds(targetFile);
+    if (!ids.has(hash)) {
+      errors.push(`${rel}: broken fragment ${attr}="${val}" (missing #${hash} in ${path.relative(distDir, targetFile)})`);
+    }
+  }
+}
 
 for (const file of htmlFiles) {
   const rel = path.relative(distDir, file);
@@ -82,28 +118,14 @@ for (const file of htmlFiles) {
 
   for (const el of doc.querySelectorAll('a[href], link[href], img[src], script[src]')) {
     const attr = el.hasAttribute('href') ? 'href' : 'src';
-    const val = el.getAttribute(attr);
-    if (!val) continue;
-    if (
-      val.startsWith('http://') ||
-      val.startsWith('https://') ||
-      val.startsWith('mailto:') ||
-      val.startsWith('tel:') ||
-      val.startsWith('data:')
-    ) {
-      continue;
-    }
+    checkReference(rel, file, attr, el.getAttribute(attr));
+  }
 
-    const { targetFile, hash } = resolveTarget(val, file);
-    if (!targetFile) {
-      errors.push(`${rel}: broken ${attr}="${val}"`);
-      continue;
-    }
-    if (hash && targetFile.endsWith('.html')) {
-      const ids = getIds(targetFile);
-      if (!ids.has(hash)) {
-        errors.push(`${rel}: broken fragment ${attr}="${val}" (missing #${hash} in ${path.relative(distDir, targetFile)})`);
-      }
+  for (const el of doc.querySelectorAll('source[srcset]')) {
+    const srcset = el.getAttribute('srcset');
+    if (!srcset) continue;
+    for (const val of parseSrcsetUrls(srcset)) {
+      checkReference(rel, file, 'srcset', val);
     }
   }
 }

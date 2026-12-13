@@ -22,7 +22,7 @@ The Home page (`/`) SHALL present a clear above-the-fold value proposition ancho
 
 #### Scenario: Product screenshot stage
 - **WHEN** a visitor views the hero stage on `/`
-- **THEN** a crisp, framed screenshot of the real itemized inventory interface is rendered from `/docs/assets/inventory.png` with descriptive alt text, explicit intrinsic dimensions, eager high-priority loading, and responsive sizing, with no manually duplicated inventory screenshot committed in `src/assets/`
+- **THEN** a crisp, framed screenshot of the real itemized inventory interface is rendered inside a `<picture>` element pairing `<source media="(prefers-color-scheme: dark)" srcset="/docs/assets/inventory-dark.png">` with `/docs/assets/inventory.png` as the light/default `<img>` with descriptive alt text, explicit intrinsic dimensions, eager high-priority loading, and responsive sizing, with no manually duplicated inventory screenshot committed in `src/assets/`
 
 #### Scenario: Step-by-step purchase-to-tracking workflow
 - **WHEN** a visitor reads the workflow overview on `/`
@@ -69,7 +69,7 @@ The Features page (`/features/`) SHALL organize all shipped itemized capabilitie
 
 #### Scenario: Viewing docs-sourced feature screenshots
 - **WHEN** a visitor scrolls through the UI-backed feature groups on `/features/`
-- **THEN** each visual feature group renders framed, captioned screenshot(s) directly from `/docs/assets/` (`due-soon.png` and `locations.png` for inventory/expiration, `shopping-list.png` for restocking, refreshed `shopping-mode.png` and `shopping-mode-transfer.png` for the Shopping workspace and Put Away, `scanner.png` for Scan, `settings-printers.png` for universal label printing and the Visual Label Designer, `settings-notifications.png` for notifications and integrations, `search.png` for search/shortcuts, and `settings.png` for household/SSO) with descriptive alt text, explicit dimensions, lazy loading, current UI labels, and zero horizontal overflow across mobile, tablet, and desktop widths
+- **THEN** each visual feature group renders framed, captioned screenshot(s) using `<picture>` pairing each light `/docs/assets/<name>.png` with `/docs/assets/<name>-dark.png` for `(prefers-color-scheme: dark)` (`due-soon.png` and `locations.png` for inventory/expiration, `shopping-list.png` for restocking, refreshed `shopping-mode.png` and `shopping-mode-transfer.png` for the Shopping workspace and Put Away, `scanner.png` for Scan, `settings-printers.png` for universal label printing and the Visual Label Designer, `settings-notifications.png` for notifications and integrations, `search.png` for search/shortcuts, and `settings.png` for household/SSO) with descriptive alt text, explicit dimensions, lazy loading, current UI labels, and zero horizontal overflow across mobile, tablet, and desktop widths
 
 ### Requirement: Home Assistant App and integration highlights
 The Home page (`/`) and Features page (`/features/`) SHALL present itemized's Home Assistant App (`itemizedapp/itemized-ha-app`) and Home Assistant custom integration (`itemizedapp/itemized-hass`) alongside the zero-HACS REST option using calm, concrete copy without em dashes and with lowercase `itemized` mid-sentence, linking directly to `/home-assistant/`.

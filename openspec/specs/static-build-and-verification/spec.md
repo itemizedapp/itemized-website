@@ -18,7 +18,7 @@ The project SHALL provide automated check scripts that inspect the built `dist/`
 
 #### Scenario: Internal link integrity check
 - **WHEN** the post-build link check runs against `dist/`
-- **THEN** every internal `href`, `src`, and `#fragment` anchor resolves to an existing file or element ID in `dist/`, failing with a clear report if any link is broken
+- **THEN** every internal `href`, `src`, `source[srcset]`, and `#fragment` anchor resolves to an existing file or element ID in `dist/`, failing strictly with a clear report if any link or dark-mode screenshot asset is broken or missing
 
 #### Scenario: SEO and metadata check
 - **WHEN** the post-build SEO check runs against `dist/`
@@ -42,3 +42,7 @@ The project SHALL include automated verification confirming all core and landing
 #### Scenario: Running automated browser checks
 - **WHEN** browser verification tests execute against the built `dist/` site
 - **THEN** all routes registered in `tests/pages.ts` (including `/compare/grocy/`, `/home-assistant/`, and `/label-printing/`) pass axe-core WCAG 2.1 AA checks in light and dark mode, show zero horizontal overflow at 320px/768px/1280px, and keep navigation and copy-code/disclosure controls usable with JavaScript disabled
+
+#### Scenario: Verifying light and dark screenshot selection
+- **WHEN** Playwright browser verification inspects marketing pages containing screenshots (`/`, `/features/`, `/label-printing/`, `/mobile/`)
+- **THEN** every screenshot resolves `img.currentSrc` to `/docs/assets/<name>.png` under `colorScheme: 'light'` and `/docs/assets/<name>-dark.png` under `colorScheme: 'dark'` with `naturalWidth > 0`, including when JavaScript is disabled

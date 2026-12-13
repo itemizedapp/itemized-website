@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Screenshot from '../components/Screenshot.astro';
 import { NAV } from '../lib/site';
 ---
 <Base
@@ -72,13 +73,11 @@ import { NAV } from '../lib/site';
       </div>
 
       <figure class="shot-stage shot-mobile">
-        <img
+        <Screenshot
           src="/docs/assets/mobile-pwa.png"
           alt="itemized running as an installed mobile Progressive Web App showing touch-friendly inventory navigation and stock controls"
-          width="780"
-          height="1688"
-          loading="lazy"
-          decoding="async"
+          width={780}
+          height={1688}
         />
         <figcaption>
           Full-screen mobile PWA view for the synced Shopping workspace, grocery checks, and live camera barcode scanning.
