@@ -44,7 +44,7 @@ The Home page (`/`) SHALL present a clear above-the-fold value proposition ancho
      - Native Web Push daily digests and Home Assistant App, HACS integration, and API Token integrations, linking to `/home-assistant/`
      - Instant SQLite FTS5 typo-tolerant search and Gmail-style keyboard shortcuts
   5. Ownership and zero-dependency self-hosting (single Go binary, SQLite WAL file, no subscriptions, household accounts & OIDC SSO, optional AI on your terms)
-  6. Clear next steps linking to Live Demo, `/self-host/`, `/install/`, and `/features/`
+  6. Clear next steps linking to Live Demo, `/self-host/`, `/mobile/`, and `/features/`
 
 #### Scenario: Structured data on Home page
 - **WHEN** a search engine parses `/`

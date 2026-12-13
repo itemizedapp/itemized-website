@@ -24,7 +24,7 @@ export const NAV = {
   features: '/features/',
   selfHost: '/self-host/',
   configuration: '/configuration/',
-  install: '/install/',
+  mobile: '/mobile/',
   docs: '/docs/',
   compare: '/compare/',
   compareGrocy: '/compare/grocy/',
@@ -42,7 +42,7 @@ export const PRIMARY_NAV: readonly { label: string; href: string }[] = [
   { label: 'Features', href: NAV.features },
   { label: 'Self-Host', href: NAV.selfHost },
   { label: 'Configuration', href: NAV.configuration },
-  { label: 'Install', href: NAV.install },
+  { label: 'Mobile', href: NAV.mobile },
   { label: 'Docs', href: NAV.docs },
 ];
 
@@ -54,7 +54,7 @@ export const FOOTER_GROUPS: readonly { title: string; links: readonly { label: s
       { label: 'Label printing', href: NAV.labelPrinting },
       { label: 'Home Assistant', href: NAV.homeAssistant },
       { label: 'Live demo', href: SITE.demo },
-      { label: 'Install as PWA', href: NAV.install },
+      { label: 'Install as PWA', href: NAV.mobile },
     ],
   },
   {

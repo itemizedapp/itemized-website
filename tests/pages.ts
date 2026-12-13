@@ -3,7 +3,7 @@ export const PAGES = [
   '/features/',
   '/self-host/',
   '/configuration/',
-  '/install/',
+  '/mobile/',
   '/compare/',
   '/compare/grocy/',
   '/compare/homebox/',

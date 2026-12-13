@@ -75,7 +75,7 @@ The combined Pantry Check and NoWaste comparison page (`/compare/pantry-check-no
 
 #### Scenario: Three-way fit guidance without hype
 - **WHEN** a visitor reads the "Which to choose" section on `/compare/pantry-check-nowaste/`
-- **THEN** the page renders three balanced cards ("Choose Pantry Check if...", "Choose NoWaste if...", and "Choose itemized if...") highlighting instant zero-server mobile setup vs. self-hosted SQLite ownership, unlimited items/households, USB scanners, LAN thermal QR label printing, and Home Assistant integration, alongside sibling comparison cross-links and CTAs to `https://demo.itemizedapp.com`, `/self-host/`, and `/install/`
+- **THEN** the page renders three balanced cards ("Choose Pantry Check if...", "Choose NoWaste if...", and "Choose itemized if...") highlighting instant zero-server mobile setup vs. self-hosted SQLite ownership, unlimited items/households, USB scanners, LAN thermal QR label printing, and Home Assistant integration, alongside sibling comparison cross-links and CTAs to `https://demo.itemizedapp.com`, `/self-host/`, and `/mobile/`
 
 #### Scenario: Search metadata, breadcrumbs, and responsive 4-column table on /compare/pantry-check-nowaste/
 - **WHEN** a visitor or crawler inspects `/compare/pantry-check-nowaste/`
@@ -105,7 +105,7 @@ The label printing landing page (`/label-printing/`) SHALL document retail UPC/E
 
 #### Scenario: Reviewing all printer drivers and Visual Label Designer
 - **WHEN** a visitor evaluates printer hardware on `/label-printing/`
-- **THEN** the page renders all 6 supported drivers from the shared printer protocol data (Browser Print / PDF, Zebra ZPL `:9100`, Brother QL `:9100`, Rollo/Munbyn/TSC/iDPRT TSPL `:9100`, CUPS/AirPrint/IPP Everywhere PDF, and Zebra ZSB IPP ZPL), describes the 3x3 anchor grid Visual Label Designer with live preview and IPP roll-size auto-detection, displays `/docs/assets/settings-printers.png` and `/docs/assets/scanner.png`, and links to `/docs/configure/label-printing.html`, `/docs/use/barcode-scanning.html`, `/install/`, and `/configuration/`
+- **THEN** the page renders all 6 supported drivers from the shared printer protocol data (Browser Print / PDF, Zebra ZPL `:9100`, Brother QL `:9100`, Rollo/Munbyn/TSC/iDPRT TSPL `:9100`, CUPS/AirPrint/IPP Everywhere PDF, and Zebra ZSB IPP ZPL), describes the 3x3 anchor grid Visual Label Designer with live preview and IPP roll-size auto-detection, displays `/docs/assets/settings-printers.png` and `/docs/assets/scanner.png`, and links to `/docs/configure/label-printing.html`, `/docs/use/barcode-scanning.html`, `/mobile/`, and `/configuration/`
 
 #### Scenario: Search metadata and breadcrumbs on /label-printing/
 - **WHEN** a crawler parses `/label-printing/`

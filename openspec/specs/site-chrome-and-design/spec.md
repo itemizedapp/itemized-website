@@ -22,7 +22,7 @@ Every page SHALL render a consistent top header and site footer with keyboard-ac
 
 #### Scenario: Desktop header navigation
 - **WHEN** a visitor views the site on a desktop viewport
-- **THEN** the header displays the Itemized mark and wordmark linking to `/`, the 5-item primary navigation (`Features`, `Self-Host`, `Configuration`, `Install`, `Docs`), a GitHub link, and a primary `Try Live Demo` call to action linking to `https://demo.itemizedapp.com`
+- **THEN** the header displays the Itemized mark and wordmark linking to `/`, the 5-item primary navigation (`Features`, `Self-Host`, `Configuration`, `Mobile`, `Docs`), a GitHub link, and a primary `Try Live Demo` call to action linking to `https://demo.itemizedapp.com`
 
 #### Scenario: Mobile navigation without JavaScript
 - **WHEN** a visitor views the site on a narrow mobile viewport with JavaScript disabled
@@ -30,7 +30,7 @@ Every page SHALL render a consistent top header and site footer with keyboard-ac
 
 #### Scenario: Footer structure
 - **WHEN** a visitor scrolls to the footer on any page across mobile (320px), tablet (768px), and desktop (1280px) viewports
-- **THEN** the footer displays the itemized pantry and food-expiration brand summary (`SITE.tagline`), four grouped navigation columns (`Product` including `Features`, `Label printing`, `Home Assistant`, `Live demo`, `Install as PWA`; `Setup` including `Documentation`, `Self-host quick start`, `Configuration reference`, `HTTPS reverse proxy`; `Compare` including `All comparisons`, `itemized vs. Grocy`, `itemized vs. Homebox`, `itemized vs. KitchenOwl`, `itemized vs. Pantry Check & NoWaste`; and `Project` including `About`, `Security`, `Privacy`), a quiet community/source row (GitHub repository, Releases, Issues, Live Demo), and a copyright/privacy note referencing Go + SQLite pantry and food expiry inventory, laying out cleanly with zero horizontal overflow at every breakpoint
+- **THEN** the footer displays the itemized pantry and food-expiration brand summary (`SITE.tagline`), four grouped navigation columns (`Product` including `Features`, `Label printing`, `Home Assistant`, `Live demo`, `Install as PWA` linking to `/mobile/`; `Setup` including `Documentation`, `Self-host quick start`, `Configuration reference`, `HTTPS reverse proxy`; `Compare` including `All comparisons`, `itemized vs. Grocy`, `itemized vs. Homebox`, `itemized vs. KitchenOwl`, `itemized vs. Pantry Check & NoWaste`; and `Project` including `About`, `Security`, `Privacy`), a quiet community/source row (GitHub repository, Releases, Issues, Live Demo), and a copyright/privacy note referencing Go + SQLite pantry and food expiry inventory, laying out cleanly with zero horizontal overflow at every breakpoint
 
 ### Requirement: Accessibility and semantic structure
 Every page SHALL provide a skip-to-content link, a single `<main id="main">` landmark, proper heading hierarchy starting with a single `<h1>`, visible `:focus-visible` outlines, and descriptive `alt` text for meaningful images.
@@ -52,7 +52,7 @@ Every public page SHALL emit canonical URLs, unique `<title>` and concise `<meta
 
 #### Scenario: Complete sitemap coverage
 - **WHEN** a crawler fetches `/sitemap-index.xml` and `/sitemap-0.xml`
-- **THEN** the sitemap lists every non-404 marketing route (`/`, `/features/`, `/self-host/`, `/configuration/`, `/install/`, `/about/`, `/security/`, `/privacy/`, `/compare/`, `/compare/grocy/`, `/compare/homebox/`, `/compare/kitchenowl/`, `/compare/pantry-check-nowaste/`, `/home-assistant/`, `/label-printing/`) and every static HTML page under `/docs/` using its canonical URL
+- **THEN** the sitemap lists every non-404 marketing route (`/`, `/features/`, `/self-host/`, `/configuration/`, `/mobile/`, `/about/`, `/security/`, `/privacy/`, `/compare/`, `/compare/grocy/`, `/compare/homebox/`, `/compare/kitchenowl/`, `/compare/pantry-check-nowaste/`, `/home-assistant/`, `/label-printing/`) and every static HTML page under `/docs/` using its canonical URL
 
 #### Scenario: Unknown route
 - **WHEN** a visitor requests a non-existent path
@@ -84,7 +84,7 @@ The marketing website SHALL NOT contain em dash characters (`—`, U+2014) or em
 Rounded boxes (including `.callout`, `.callout-warn`, cards, and notice containers) SHALL use uniform 4-sided borders and SHALL NOT apply a colored accent border to only one side (such as a thick colored `border-left` stripe on a rounded box).
 
 #### Scenario: Viewing standard and warning callouts
-- **WHEN** a visitor views a standard `.callout` or warning `.callout-warn` box on `/configuration/`, `/self-host/`, or `/install/` in light or dark mode
+- **WHEN** a visitor views a standard `.callout` or warning `.callout-warn` box on `/configuration/`, `/self-host/`, or `/mobile/` in light or dark mode
 - **THEN** the box renders with a uniform 1px border around all four sides using its semantic border token (`--border-strong` for `.callout`, `--it-warn-border` for `.callout-warn`) and subtle surface fill, with no thicker or differently colored single-side accent stripe
 
 ### Requirement: Consistent button styling in page CTA rows
