@@ -7,6 +7,8 @@ export const SITE = {
   releases: 'https://github.com/itemizedapp/itemized/releases',
   issues: 'https://github.com/itemizedapp/itemized/issues',
   securityAdvisories: 'https://github.com/itemizedapp/itemized/security/advisories/new',
+  privacyDoc: 'https://github.com/itemizedapp/itemized/blob/main/PRIVACY.md',
+  updateStats: 'https://updates.itemizedapp.com/stats',
   unraidTemplate: 'https://github.com/itemizedapp/itemized-unraid',
   haAppRepo: 'https://github.com/itemizedapp/itemized-ha-app',
   haAppInstall: 'https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fitemizedapp%2Fitemized-ha-app',

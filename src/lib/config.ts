@@ -1,11 +1,15 @@
-import { SITE } from './site';
+import { NAV, SITE } from './site';
 
 export interface EnvVar {
   name: string;
   defaultValue: string;
   description: string;
   category: 'core' | 'oidc' | 'llm' | 'demo';
-  inAppEditable: boolean;
+  inAppUi: 'editable' | 'when-unset' | 'env-only';
+  link?: {
+    label: string;
+    href: string;
+  };
 }
 
 export const ENV_VARS: EnvVar[] = [
@@ -14,161 +18,172 @@ export const ENV_VARS: EnvVar[] = [
     defaultValue: '8080',
     description: 'HTTP listen port inside the container or binary.',
     category: 'core',
-    inAppEditable: false,
+    inAppUi: 'env-only',
   },
   {
     name: 'DB_PATH',
     defaultValue: '/data/itemized.db',
     description: 'Path to the SQLite database file (WAL mode).',
     category: 'core',
-    inAppEditable: false,
+    inAppUi: 'env-only',
   },
   {
     name: 'PUID',
     defaultValue: '1000',
     description: 'User ID for running itemized and owning /data (99 in the Unraid template).',
     category: 'core',
-    inAppEditable: false,
+    inAppUi: 'env-only',
   },
   {
     name: 'PGID',
     defaultValue: '1000',
     description: 'Group ID for running itemized and owning /data (100 in the Unraid template).',
     category: 'core',
-    inAppEditable: false,
+    inAppUi: 'env-only',
   },
   {
     name: 'BASE_URL',
     defaultValue: '(request host)',
     description: 'Canonical HTTPS URL encoded into printed QR labels and OIDC redirect callbacks.',
     category: 'core',
-    inAppEditable: true,
+    inAppUi: 'when-unset',
   },
   {
     name: 'BASE_PATH',
     defaultValue: '/',
     description: 'Public URL subpath when serving itemized beneath a prefix such as /itemized. Pair it with a BASE_URL that includes the same prefix.',
     category: 'core',
-    inAppEditable: false,
+    inAppUi: 'env-only',
   },
   {
     name: 'TRUST_PROXY',
     defaultValue: 'false',
     description: 'Set to true behind a reverse proxy so rate limiting reads client IPs from X-Forwarded-For / X-Real-IP.',
     category: 'core',
-    inAppEditable: false,
+    inAppUi: 'env-only',
   },
   {
     name: 'TRUST_INGRESS_HEADER',
     defaultValue: 'false',
     description: 'Set to true only behind a trusted Home Assistant Ingress proxy so itemized accepts the X-Ingress-Path header.',
     category: 'core',
-    inAppEditable: false,
+    inAppUi: 'env-only',
   },
   {
     name: 'AUTH_MODE',
     defaultValue: 'local',
     description: 'Authentication mode: local (default) or home_assistant for the itemized-ha-app add-on. Home Assistant mode authenticates browser visits from trusted Supervisor headers, disables local/OIDC sign-in, and accepts only itm_... Personal API Tokens as Bearer credentials.',
     category: 'core',
-    inAppEditable: false,
+    inAppUi: 'env-only',
   },
   {
     name: 'HA_TRUSTED_PROXIES',
     defaultValue: '172.30.32.2/32',
     description: 'Comma-separated CIDRs or IPs of direct TCP peers allowed to supply X-Remote-User-*, X-Ingress-Path, and X-Forwarded-* headers when AUTH_MODE=home_assistant (defaults to the Home Assistant Supervisor Ingress peer).',
     category: 'core',
-    inAppEditable: false,
+    inAppUi: 'env-only',
   },
   {
     name: 'HA_APP_SLUG',
     defaultValue: '(empty)',
     description: 'Home Assistant App slug exported by Supervisor (for example 727c692a_itemized). Used in home_assistant mode to derive stable /app/<slug>/go/... QR label URLs when BASE_URL is unset.',
     category: 'core',
-    inAppEditable: false,
+    inAppUi: 'env-only',
+  },
+  {
+    name: 'DISABLE_UPDATE_CHECK',
+    defaultValue: 'false',
+    description: 'Set to true to disable the daily anonymous update check, lock the toggle in Settings -> Admin -> General -> Updates & Version, and prevent generating an instance_id on fresh installs.',
+    category: 'core',
+    inAppUi: 'when-unset',
+    link: {
+      label: 'Update check privacy details',
+      href: `${NAV.privacy}#update-checks`,
+    },
   },
   {
     name: 'OIDC_ISSUER',
     defaultValue: '(disabled)',
     description: 'OIDC issuer discovery URL (uses Authorization Code flow with PKCE).',
     category: 'oidc',
-    inAppEditable: true,
+    inAppUi: 'editable',
   },
   {
     name: 'OIDC_CLIENT_ID',
     defaultValue: '(none)',
     description: 'Client ID registered with your OIDC identity provider.',
     category: 'oidc',
-    inAppEditable: true,
+    inAppUi: 'editable',
   },
   {
     name: 'OIDC_CLIENT_SECRET',
     defaultValue: '(none)',
     description: 'Client secret for your OIDC identity provider.',
     category: 'oidc',
-    inAppEditable: true,
+    inAppUi: 'editable',
   },
   {
     name: 'OIDC_AUTO_PROVISION',
     defaultValue: 'false',
     description: 'Automatically create Member accounts on a user’s first successful OIDC sign-in.',
     category: 'oidc',
-    inAppEditable: true,
+    inAppUi: 'editable',
   },
   {
     name: 'OIDC_FORCE',
     defaultValue: 'false',
     description: 'Redirect the login page directly to your identity provider and disable local password login.',
     category: 'oidc',
-    inAppEditable: true,
+    inAppUi: 'editable',
   },
   {
     name: 'LLM_PROVIDER',
     defaultValue: '(disabled)',
     description: 'Optional AI provider for UPC name normalization, categorization, and receipt matching: anthropic, openai, gemini, or openai-compatible.',
     category: 'llm',
-    inAppEditable: true,
+    inAppUi: 'editable',
   },
   {
     name: 'LLM_MODEL',
     defaultValue: '(none)',
     description: 'Model identifier for the configured LLM provider.',
     category: 'llm',
-    inAppEditable: true,
+    inAppUi: 'editable',
   },
   {
     name: 'LLM_RECEIPT_MODEL',
     defaultValue: '(none)',
     description: 'Optional vision model for Match Receipt. Leave empty to disable receipt matching; it works independently of LLM_MODEL classification.',
     category: 'llm',
-    inAppEditable: true,
+    inAppUi: 'editable',
   },
   {
     name: 'LLM_BASE_URL',
     defaultValue: '(none)',
     description: 'Custom API endpoint for openai-compatible servers (for example http://ollama:11434/v1).',
     category: 'llm',
-    inAppEditable: true,
+    inAppUi: 'editable',
   },
   {
     name: 'LLM_API_KEY',
     defaultValue: '(none)',
     description: 'API key for the selected LLM provider (omit if your local endpoint does not require one).',
     category: 'llm',
-    inAppEditable: true,
+    inAppUi: 'editable',
   },
   {
     name: 'DEMO_MODE',
     defaultValue: 'false',
-    description: 'Run in public demo mode: bypasses login as demo admin, seeds sample household data, sandboxes outbound printer/OIDC/LLM calls, and rate-limits UPC lookup to 5/min.',
+    description: 'Run in public demo mode: bypasses login as demo admin, seeds sample household data, disables update checks without generating an instance_id, sandboxes outbound printer/OIDC/LLM calls, and rate-limits UPC lookup to 5/min.',
     category: 'demo',
-    inAppEditable: false,
+    inAppUi: 'env-only',
   },
   {
     name: 'DEMO_RESET_INTERVAL',
     defaultValue: '1h',
     description: 'Wall-clock-aligned reset interval for demo mode using Go duration syntax (for example 1h or 30m).',
     category: 'demo',
-    inAppEditable: false,
+    inAppUi: 'env-only',
   },
 ];
 

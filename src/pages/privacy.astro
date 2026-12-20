@@ -4,7 +4,7 @@ import { NAV, SITE } from '../lib/site';
 ---
 <Base
   title="Privacy & Local SQLite Data Flows"
-  description="Zero cookies or analytics on itemizedapp.com, plus a transparent breakdown of local SQLite storage and optional outbound lookups when you self-host it."
+  description="Zero cookies or analytics on itemizedapp.com, plus local SQLite storage, anonymous update checks, opt-out controls, and optional outbound lookups."
 >
   <header class="page-head">
     <div class="wrap">
@@ -27,9 +27,103 @@ import { NAV, SITE } from '../lib/site';
 
       <h2>Your self-hosted itemized instance</h2>
       <p>
-        When you run itemized on your own hardware, all products, locations, stock levels, expiration dates, shopping lists, purchase prices, and Price History are stored locally in your SQLite database file (<code>/data/itemized.db</code>). Itemized has no built-in telemetry or phone-home reporting.
+        When you run itemized on your own hardware, all products, locations, stock levels, expiration dates, shopping lists, purchase prices, and Price History are stored locally in your SQLite database file (<code>/data/itemized.db</code>). To notify administrators about new stable releases and measure active adoption, standalone release builds perform a minimal anonymous update check once every 24 hours by default (<a href="#update-checks">easy to opt out</a>). All other outbound network requests occur only when you configure or trigger optional features.
       </p>
-      <p>Outbound network requests occur only when you configure or trigger optional features:</p>
+
+      <h3 id="update-checks">Anonymous update checks (enabled by default, easy to opt out)</h3>
+      <p>
+        When update checks are enabled on a standalone, non-demo release build, itemized sends an HTTPS <code>GET</code> request to <code>https://updates.itemizedapp.com/latest.json</code> once every 24 hours with a 3-second timeout and strictly these headers:
+      </p>
+
+      <div class="table-wrap">
+        <table class="stack-table">
+          <thead>
+            <tr>
+              <th scope="col">Header</th>
+              <th scope="col">Example</th>
+              <th scope="col">Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-head"><code>X-Itemized-Instance-Id</code></td>
+              <td data-label="Example"><code>3f8b4e2a-...</code> (random UUIDv4)</td>
+              <td data-label="Purpose">Deduplicates daily/monthly active instances without identifying you</td>
+            </tr>
+            <tr>
+              <td class="row-head"><code>X-Itemized-Version</code></td>
+              <td data-label="Example"><code>1.17.0</code></td>
+              <td data-label="Purpose">Tracks active release distribution</td>
+            </tr>
+            <tr>
+              <td class="row-head"><code>X-Itemized-OS</code></td>
+              <td data-label="Example"><code>linux</code></td>
+              <td data-label="Purpose">Tracks operating system support (<code>runtime.GOOS</code>)</td>
+            </tr>
+            <tr>
+              <td class="row-head"><code>X-Itemized-Arch</code></td>
+              <td data-label="Example"><code>amd64</code> / <code>arm64</code></td>
+              <td data-label="Purpose">Tracks CPU architecture support (<code>runtime.GOARCH</code>)</td>
+            </tr>
+            <tr>
+              <td class="row-head"><code>X-Itemized-Install-Method</code></td>
+              <td data-label="Example"><code>docker</code>, <code>ha_app</code>, or <code>binary</code></td>
+              <td data-label="Purpose">Tracks deployment method support</td>
+            </tr>
+            <tr>
+              <td class="row-head"><code>User-Agent</code></td>
+              <td data-label="Example"><code>itemized/1.17.0</code></td>
+              <td data-label="Purpose">Standard HTTP client identifier</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        No query parameters or request body are sent. Air-gapped instances require no configuration: failed or timed-out checks fail silently after 3 seconds without affecting startup, shutdown, or normal use.
+      </p>
+
+      <h4>What is never collected</h4>
+      <ul>
+        <li>Inventory data, product names, categories, locations, prices, barcodes, or images</li>
+        <li>User accounts, email addresses, usernames, or user counts</li>
+        <li>Hostnames, domain names, reverse-proxy URLs (<code>BASE_URL</code>), or LAN addresses</li>
+        <li>IP addresses (<code>CF-Connecting-IP</code>, <code>X-Forwarded-For</code>, or Cloudflare <code>request.cf</code> metadata)</li>
+        <li>API keys, OIDC credentials, printer endpoints, or crash/error logs</li>
+      </ul>
+      <p>
+        Development builds (<code>dev</code>), Demo Mode (<code>DEMO_MODE=true</code>), and embedded library instances (<code>app.New</code>) never send update checks and never generate an <code>instance_id</code>.
+      </p>
+
+      <h4>How check-ins are processed</h4>
+      <p>The update receiver is an open-source Cloudflare Worker backed by D1:</p>
+      <ul>
+        <li>
+          <strong>No IP or request-log retention:</strong> Worker code never reads <code>CF-Connecting-IP</code> or <code>request.cf</code>, and Cloudflare Workers Logs and Traces are explicitly disabled (<code>observability.enabled = false</code>).
+        </li>
+        <li>
+          <strong>Monthly salted hashing:</strong> The raw <code>instance_id</code> is never persisted. Before writing to D1, the Worker hashes it with a secret salt and the current UTC month: <code style="overflow-wrap: anywhere;">SHA-256(instance_id + ":" + YYYY-MM + ":" + SECRET_SALT)</code>. When the UTC month rolls over, every instance produces a new, cryptographically unlinkable hash, preventing cross-month tracking.
+        </li>
+        <li>
+          <strong>Same-day deduplication:</strong> Check-ins are upserted on <code>(day, instance_hash)</code>, so repeated restarts on the same day update one row rather than double-counting.
+        </li>
+        <li>
+          <strong>Public aggregate statistics &amp; auditable source:</strong> See the exact aggregate counts maintainers see (no identifiers or hashes, edge-cached for 1 hour) at <a href={SITE.updateStats}>updates.itemizedapp.com/stats</a>. Review the Go client, Cloudflare Worker, <code>wrangler.toml</code>, D1 schema, and deployment workflows in <a href={SITE.privacyDoc}>PRIVACY.md on GitHub</a>.
+        </li>
+      </ul>
+
+      <h4>How to opt out</h4>
+      <ol>
+        <li>
+          <strong>Environment variable (locks the UI toggle):</strong> Set <code>DISABLE_UPDATE_CHECK=true</code> and restart itemized. When set before first boot, no <code>instance_id</code> is ever generated.
+        </li>
+        <li>
+          <strong>Admin UI:</strong> Open <strong>Settings -&gt; Admin -&gt; General -&gt; Updates &amp; Version</strong> and uncheck <strong>Check for updates automatically</strong>. This stops future checks immediately without a restart.
+        </li>
+      </ol>
+
+      <h3>Optional feature-triggered outbound requests</h3>
+      <p>All other outbound network requests occur only when you configure or trigger optional features:</p>
       <ul>
         <li><strong>OpenFoodFacts barcode lookup:</strong> Triggered when you scan an unknown retail barcode to look up product metadata.</li>
         <li><strong>Optional AI classification:</strong> Product names and categories are sent only to the provider you explicitly configure via <code>LLM_PROVIDER</code> (including a local Ollama endpoint on your own LAN).</li>
@@ -41,7 +135,7 @@ import { NAV, SITE } from '../lib/site';
 
       <h2>The public live demo</h2>
       <p>
-        The public demo at <a href={SITE.demo}>demo.itemizedapp.com</a> runs with <code>DEMO_MODE=true</code>, requires no sign-in, sandboxes outbound printer/OIDC/LLM calls, disables receipt matching, and resets its sample database automatically every hour. Do not enter personal or private information into the shared demo.
+        The public demo at <a href={SITE.demo}>demo.itemizedapp.com</a> runs with <code>DEMO_MODE=true</code>, requires no sign-in, disables update checks and never generates an <code>instance_id</code>, sandboxes outbound printer/OIDC/LLM calls, disables receipt matching, and resets its sample database automatically every hour. Do not enter personal or private information into the shared demo.
       </p>
       <p>
         For deployment and configuration details, see <a href={NAV.selfHost}>Self-Host Quick Start</a> and <a href={NAV.configuration}>Configuration</a>.
