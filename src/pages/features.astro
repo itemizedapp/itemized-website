@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Screenshot from '../components/Screenshot.astro';
-import { FEATURE_GROUPS, KEYBOARD_SHORTCUTS } from '../lib/features';
+import { FEATURE_GROUPS, KEYBOARD_SHORTCUTS, SUPPORTED_LANGUAGES } from '../lib/features';
 import { NAV, SITE } from '../lib/site';
 ---
 <Base
@@ -99,6 +99,26 @@ import { NAV, SITE } from '../lib/site';
           </div>
         )}
 
+        {group.id === 'languages' && (
+          <>
+            <ul class="lang-list" aria-label="Supported languages">
+              {SUPPORTED_LANGUAGES.map((lang) => (
+                <li class="lang-chip">{lang}</li>
+              ))}
+            </ul>
+            <div class="cta-row" style="margin-top: 1.5rem;">
+              <a class="btn btn-secondary" href={`${NAV.docs}configure/settings.html`}>
+                <span>Language settings guide</span>
+                <Icon name="arrow-right" size={15} />
+              </a>
+              <a class="btn btn-secondary" href={`${NAV.docs}configure/upc-and-ai.html#household-language-behavior`}>
+                <span>Household Language for lookups &amp; AI</span>
+                <Icon name="arrow-right" size={15} />
+              </a>
+            </div>
+          </>
+        )}
+
         {group.screenshots && group.screenshots.length === 1 && (
           <figure class="shot-stage">
             <Screenshot
@@ -130,7 +150,7 @@ import { NAV, SITE } from '../lib/site';
     </section>
   ))}
 
-  <section class="section section-alt" aria-labelledby="features-cta-title">
+  <section class:list={['section', FEATURE_GROUPS.length % 2 === 1 && 'section-alt']} aria-labelledby="features-cta-title">
     <div class="wrap narrow">
       <h2 id="features-cta-title">Ready to try it yourself?</h2>
       <p class="lede">

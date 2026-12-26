@@ -102,6 +102,17 @@ export const ENV_VARS: EnvVar[] = [
     },
   },
   {
+    name: 'DEFAULT_LANGUAGE',
+    defaultValue: '(auto / browser)',
+    description: 'Default household and UI language across 18 built-in locales (for example de, fr, ja, or auto for browser detection). When set, overrides and locks Household Language in Settings -> Admin -> General.',
+    category: 'core',
+    inAppUi: 'when-unset',
+    link: {
+      label: 'Language settings',
+      href: `${NAV.docs}configure/settings.html`,
+    },
+  },
+  {
     name: 'OIDC_ISSUER',
     defaultValue: '(disabled)',
     description: 'OIDC issuer discovery URL (uses Authorization Code flow with PKCE).',

@@ -21,6 +21,27 @@ export interface FeatureGroup {
   screenshots?: FeatureScreenshot[];
 }
 
+export const SUPPORTED_LANGUAGES: readonly string[] = [
+  'English',
+  'Deutsch',
+  'Français',
+  'Español',
+  'Nederlands',
+  'Italiano',
+  'Português (Brasil)',
+  'Polski',
+  'Svenska',
+  'Norsk bokmål',
+  'Dansk',
+  'Suomi',
+  'Čeština',
+  '日本語',
+  '简体中文',
+  '繁體中文',
+  '한국어',
+  'Türkçe',
+];
+
 export const FEATURE_GROUPS: FeatureGroup[] = [
   {
     id: 'inventory-and-expiration',
@@ -311,6 +332,27 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         caption: 'Organized Personal and Admin settings for appearance, notifications, API tokens, accounts, and integrations.',
         width: 2560,
         height: 1600,
+      },
+    ],
+  },
+  {
+    id: 'languages',
+    kicker: 'Languages',
+    title: 'Built-in multi-language support',
+    lede: 'Run itemized in 18 languages out of the box with embedded catalogs, personal preferences, and a shared Household Language for lookups and AI.',
+    icon: 'globe',
+    items: [
+      {
+        title: '18 built-in languages, zero external CDN',
+        summary: 'All 18 locale catalogs are embedded inside the single Go binary and lazy-loaded on demand with no third-party CDN requests or external translation services.',
+      },
+      {
+        title: 'Per-user preference and locale formatting',
+        summary: 'Every household member can choose their own UI language or inherit browser auto-detection, keeping dates, numbers, and alphabetical list sorting aligned with their locale.',
+      },
+      {
+        title: 'Household Language for lookups and AI',
+        summary: 'Set a shared Household Language in Settings or via DEFAULT_LANGUAGE so OpenFoodFacts localized titles, optional AI product naming and reclassification, and receipt parsing (including comma decimals and localized units) keep catalog names consistent.',
       },
     ],
   },
